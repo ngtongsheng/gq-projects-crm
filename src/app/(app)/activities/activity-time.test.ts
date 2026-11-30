@@ -1,5 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { parseMytInput, toMytInput } from "./activity-time";
+import {
+  nowToQuarterHour,
+  parseMytInput,
+  timeChoices,
+  toMytInput,
+} from "./activity-time";
+
+describe("timeChoices", () => {
+  it("offers every quarter hour of the day", () => {
+    const choices = timeChoices("09:00");
+    expect(choices).toHaveLength(96);
+    expect(choices.slice(36, 40)).toEqual(["09:00", "09:15", "09:30", "09:45"]);
+  });
+
+  it("keeps a saved time that is between quarter hours", () => {
+    const choices = timeChoices("09:07");
+    expect(choices.slice(36, 39)).toEqual(["09:00", "09:07", "09:15"]);
+  });
+});
+
+describe("nowToQuarterHour", () => {
+  it("goes back to the last quarter hour in Malaysia time", () => {
+    expect(nowToQuarterHour(new Date("2026-11-02T01:44:59Z"))).toBe(
+      "2026-11-02T09:30",
+    );
+  });
+});
 
 describe("parseMytInput", () => {
   it("reads a typed time as Malaysia time", () => {

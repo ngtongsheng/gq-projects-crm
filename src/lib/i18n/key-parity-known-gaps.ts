@@ -557,7 +557,6 @@ export const KNOWN_MISSING_IN_BM: readonly string[] = [
   "No costings yet",
   "No customer",
   "No decisions yet",
-  "No deliveries yet",
   "No email set, can't sign in",
   "No empty quotation",
   "No enquiries for this quotation yet.",

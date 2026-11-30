@@ -39,6 +39,7 @@ import {
   mofChangeRows,
 } from "./change-history";
 import { DeliveryJobs } from "./delivery-jobs";
+import { DeliverySummaryCard } from "./delivery-summary-card";
 import { InstallerClaims } from "./installer-claims";
 import { loadInstallerPos } from "./installer-data";
 import { loadJobs } from "./job-data";
@@ -246,6 +247,11 @@ export default async function MofPage({
         : Promise.resolve([]),
     ]);
   const earlierByJob = new Map(earlierEntries);
+  const ordered = mof.mof_lines.map((line) => ({
+    product: line.product,
+    qty: line.qty,
+    unit: LineUnitLabel[line.unit],
+  }));
 
   return (
     <div className="flex flex-col gap-4">
@@ -305,11 +311,14 @@ export default async function MofPage({
         canCorrectDoNo={me.jobRole === "md"}
         doLines={doLines}
         earlierByJob={earlierByJob}
-        ordered={mof.mof_lines.map((line) => ({
-          product: line.product,
-          qty: line.qty,
-          unit: LineUnitLabel[line.unit],
-        }))}
+        ordered={ordered}
+      />
+      <DeliverySummaryCard
+        t={t}
+        mofNo={mof.mof_no}
+        jobs={jobs}
+        doLines={doLines}
+        ordered={ordered}
       />
       {showInstallers && (
         <InstallerClaims

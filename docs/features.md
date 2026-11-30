@@ -150,7 +150,8 @@ Used by: MD, Sales Director, BD Director, Sales, HR & Accounts, Site Supervisor,
 Quotes with revisions (Original, R1, R2) and options (A, B, C) built from line items; sell, cost and margin per option.
 Screens: **Register** (`/costing`: search, status filter, sort), **New quote**, **Quote record** (`/costing/[id]`:
 editor, history, client quote button), **Approvals** (below-minimum-margin quotes: approve or return with a note),
-**FOB Enquiry** (`/costing/enquiries`: ask for a supplier price, purchasing and support reply), **Client quote**
+**FOB Enquiry** (`/costing/enquiries`: ask for a supplier price, purchasing and support reply; **Ask supplier**
+opens WhatsApp with the request ready), **Client quote**
 (`/costing/[id]/preview`: one option or a comparison, print, copy as TSV). Projects show their costing lines on the
 card. A quote at or above the minimum margin (30%) is confirmed by its owner; below it needs a reason and the MD or a
 Director approves. People without the "See margin % and cost" access see "Low / High margin" and no costs. English

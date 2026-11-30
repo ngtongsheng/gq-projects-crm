@@ -163,6 +163,7 @@ describe("importMofs", () => {
         lines: [
           {
             product: "Carpet tile",
+            product_code: null,
             stock_type: "stock",
             supplier: null,
             qty: 100,
@@ -171,6 +172,7 @@ describe("importMofs", () => {
           },
           {
             product: "Vinyl",
+            product_code: null,
             stock_type: "indent",
             supplier: "Unijoy",
             qty: 2,

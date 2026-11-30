@@ -104,7 +104,7 @@ export type InstallationJobs = {
  * Jobs and DOs the app issued numbers for. The app counts on from the highest number used or
  * voided, and the older example DO was keyed in from Zoho as 9201, so the app's numbers run
  * 9202, 9203 in the order they were issued. 9204 was issued and then voided when its delivery
- * was postponed, so the next one is 9205 and a voided number is never used again.
+ * was postponed, so numbering goes on from there and a voided number is never used again.
  */
 export function buildInstallationJobs({
   people,
@@ -170,6 +170,42 @@ export function buildInstallationJobs({
       site_supervisor_id: people.sarah,
       notes: "Touch up by the supervisor only, no crew.",
     },
+    {
+      key: "j15",
+      mof: "m8",
+      job_type: "delivery",
+      status: "done",
+      offset: -9,
+      days: 1,
+      start_time: "09:00",
+      installer_id: installerId("delta"),
+      site_supervisor_id: people.sarah,
+      notes: "Level 1.",
+    },
+    {
+      key: "j16",
+      mof: "m8",
+      job_type: "delivery",
+      status: "scheduled",
+      offset: 4,
+      days: 1,
+      start_time: "09:00",
+      installer_id: installerId("delta"),
+      site_supervisor_id: people.akmal,
+      notes: "Level 2.",
+    },
+    {
+      key: "j17",
+      mof: "m8",
+      job_type: "delivery",
+      status: "scheduled",
+      offset: 15,
+      days: 1,
+      start_time: "09:00",
+      installer_id: installerId("delta"),
+      site_supervisor_id: people.awal,
+      notes: "Level 3.",
+    },
   ];
   const deliveriesToFinish = seeds
     .filter((s) => s.job_type === "delivery" && s.status === "done")
@@ -222,6 +258,27 @@ export function buildInstallationJobs({
       running_no: null,
       is_final: false,
     },
+    ...(
+      [
+        // key, job, running no, DO date offset, final
+        ["do7", "j15", "9205", -9, false],
+        ["do8", "j16", "9206", 4, false],
+        ["do9", "j17", "9207", 15, true],
+      ] as const
+    ).map(([key, job, runningNo, offset, isFinal]) => ({
+      id: orderId(key),
+      mof_id: mofId("m8"),
+      job_id: jobId(job),
+      running_no: runningNo,
+      transporter: "Lalamove",
+      delivered_on: offset < 0 ? addDays(today, offset) : null,
+      signed_returned: offset < 0,
+      is_final: isFinal,
+      do_date: addDays(today, offset),
+      passed_to_supplier: false,
+      issued_at: at(today, -12, "11:00"),
+      issued_by: people.waimun,
+    })),
   ];
 
   const lineSeeds: Array<
@@ -240,6 +297,12 @@ export function buildInstallationJobs({
     ["do4", 2, "Underlay 8mm", null, "Roll", 12, null],
     ["do5", 1, "Orbis Vinyl Plank Oak", "ORB-VPL-OAK", "Box", 30, "900 sqft"],
     ["do5", 2, "Skirting trim 2.4m", null, "Pc", 60, null],
+    ["do7", 1, "Carpet Tile", "C5-205-300", "Box", 60, "Level 1"],
+    ["do7", 2, "Accessory", "L profile", "Pc", 40, "Level 1"],
+    ["do8", 1, "Carpet Tile", "C5-205-300", "Box", 60, "Level 2"],
+    ["do8", 2, "Accessory", "L profile", "Pc", 40, "Level 2"],
+    ["do9", 1, "Carpet Tile", "C5-205-300", "Box", 55, "Level 3"],
+    ["do9", 2, "Adhesive", "ADH-TT", "Pail", 6, "Level 3"],
   ];
   const lines: Row[] = lineSeeds.map(
     ([order, position, product, code, unit, qty, covers]) => ({

@@ -48,7 +48,7 @@ export function DeliverySummaryCard({
             {ordered.map((item, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list that can repeat a product
               <dd key={index} className="font-medium">
-                {item.product} {item.qty} {item.unit}
+                {item.product} {item.code} {item.qty} {item.unit}
               </dd>
             ))}
           </div>

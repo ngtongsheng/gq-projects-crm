@@ -128,6 +128,8 @@ Delivery & Installation.
   or deleted DO number goes on a void list and is never used again. MD, Purchasing and HR & Accounts set the next
   number once, in **Next DO running number**, and it must be higher than the last one used or cancelled. Only the MD
   can correct a number after it is issued.
+- **MOF products**: each line has a product type from a list, a product code (our SKU), stock type, supplier,
+  quantity and unit. The code copies into the DO items.
 - **DO items**: product, item code, description, batch, unit, quantity and what it covers, with what was already
   delivered on earlier DOs shown beside each product. **Copy products from the MOF** fills the list.
 - **Print DO**: an A4 Delivery Order with bill-to, deliver-to, client PO, salesperson, site contact, office contact,

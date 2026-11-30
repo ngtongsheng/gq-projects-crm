@@ -7,6 +7,7 @@ export const DO_PRODUCTS = [
   "Carpet Roll",
   "Vinyl Tile",
   "Vinyl Plank",
+  "Vinyl Sheet",
   "SPC",
   "Rug",
   "Wallpaper",

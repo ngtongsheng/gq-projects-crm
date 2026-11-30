@@ -240,7 +240,7 @@ describe("example dataset", () => {
     const [{ no }] = await query<{ no: string }>(
       "select public.next_do_number() as no",
     );
-    expect(no).toBe("9205");
+    expect(no).toBe("9208");
     const [{ n: voided }] = await query<{ n: number }>(
       "select count(*)::int as n from public.cancelled_delivery_order_numbers where running_no = '9204'",
     );

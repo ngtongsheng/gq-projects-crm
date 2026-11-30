@@ -40,6 +40,7 @@ const mofRow = z.object({
   mof_lines: z.array(
     z.object({
       product: z.string(),
+      product_code: z.string().nullable(),
       qty: z.number(),
       unit: LineUnit,
       area_m2: z.number(),
@@ -93,7 +94,7 @@ export async function loadFormMof(
   const { data, error } = await supabase
     .from("mofs")
     .select(
-      "mof_no, company_name, project_name, site_address, site_contact_name, customer_contact, salesperson_id, mof_lines(product, qty, unit, area_m2), jobs(scheduled_on, site_supervisor_id), site_logs(visited_on, supervisor_id)",
+      "mof_no, company_name, project_name, site_address, site_contact_name, customer_contact, salesperson_id, mof_lines(product, product_code, qty, unit, area_m2), jobs(scheduled_on, site_supervisor_id), site_logs(visited_on, supervisor_id)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -112,7 +113,7 @@ export async function loadFormMof(
     salesperson: nameOf(row.salesperson_id),
     siteSupervisor: nameOf(pickSupervisorId(row, viewer)),
     lines: row.mof_lines.map((line) => ({
-      product: line.product,
+      product: [line.product, line.product_code].filter(Boolean).join(" "),
       qty: line.qty,
       unit: line.unit,
       areaM2: line.area_m2,

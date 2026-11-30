@@ -43,7 +43,13 @@ type Row = {
   batch: string;
 };
 
-export type OrderedProduct = { product: string; qty: number; unit: string };
+export type OrderedProduct = {
+  product: string;
+  /** Our SKU; empty when none was keyed in. */
+  code: string;
+  qty: number;
+  unit: string;
+};
 
 type DoLinesDialogProps = {
   mofId: string;
@@ -132,6 +138,7 @@ function LinesForm({
       ...ordered.map((item) => ({
         ...blank(),
         ...lineFromMofProduct(item.product, item.unit),
+        code: item.code,
       })),
     ]);
   }
@@ -296,7 +303,10 @@ function LinesForm({
         {mofNo} {t("ordered:")}{" "}
         {ordered.length > 0
           ? ordered
-              .map((item) => `${item.product} ${item.qty} ${item.unit}`)
+              .map(
+                (item) =>
+                  `${item.product} ${item.code} ${item.qty} ${item.unit}`,
+              )
               .join(" · ")
           : t("no products")}
         {earlier.length > 0 && (

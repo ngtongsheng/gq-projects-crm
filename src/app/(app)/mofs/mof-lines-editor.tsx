@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { m2ToSqft, sqftToM2 } from "@/lib/domain/area";
+import { DO_PRODUCTS } from "@/lib/domain/delivery-order";
 import { totalAreaM2 } from "@/lib/domain/mof-totals";
 import { formatQuantity } from "@/lib/format/quantity";
 import { LineUnit, LineUnitLabel, StockType, StockTypeLabel } from "./schemas";
@@ -21,6 +22,7 @@ import { LineUnit, LineUnitLabel, StockType, StockTypeLabel } from "./schemas";
 export type LineDraft = {
   id: string;
   product: string;
+  productCode: string;
   stockType: StockType;
   supplier: string;
   qty: string;
@@ -33,12 +35,19 @@ type Row = LineDraft & { key: number };
 export const blankLine = (): LineDraft => ({
   id: "",
   product: "Carpet Tile",
+  productCode: "",
   stockType: "indent",
   supplier: "",
   qty: "",
   unit: "m2",
   areaM2: "",
 });
+
+/** The list, plus a saved line's own text when it was keyed before there was a list. */
+const productTypes = (current: string): readonly string[] =>
+  (DO_PRODUCTS as readonly string[]).includes(current)
+    ? DO_PRODUCTS
+    : [current, ...DO_PRODUCTS];
 
 const number = (text: string) => {
   const value = Number(text.replace(/,/g, ""));
@@ -95,17 +104,34 @@ export function MofLinesEditor({
             key={row.key}
             className="grid gap-3 rounded-lg border bg-sunk p-3 sm:grid-cols-6"
           >
-            <Field className="sm:col-span-2">
-              <FieldLabel htmlFor={id("product")}>Product</FieldLabel>
-              <Input
-                id={id("product")}
+            <Field className="sm:col-span-3">
+              <FieldLabel htmlFor={id("product")}>Product type</FieldLabel>
+              <Select
                 value={row.product}
+                onValueChange={(product) => change(row.key, { product })}
+              >
+                <SelectTrigger id={id("product")}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {productTypes(row.product).map((type) => (
+                    <SelectItem key={type} value={type}>
+                      {type}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            <Field className="sm:col-span-3">
+              <FieldLabel htmlFor={id("productCode")}>Product code</FieldLabel>
+              <Input
+                id={id("productCode")}
+                value={row.productCode}
                 onChange={(event) =>
-                  change(row.key, { product: event.target.value })
+                  change(row.key, { productCode: event.target.value })
                 }
-                placeholder="e.g. Carpet Tile"
-                maxLength={100}
-                required
+                placeholder="e.g. C5-205-300"
+                maxLength={40}
               />
             </Field>
             <Field>

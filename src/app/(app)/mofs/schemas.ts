@@ -87,7 +87,8 @@ const TOTAL_MESSAGE = "The order total must be more than zero.";
 
 export const mofLineSchema = z
   .object({
-    product: z.string().trim().min(1, "Choose the product.").max(100),
+    product: z.string().trim().min(1, "Choose the product type.").max(100),
+    productCode: optionalText(40),
     stockType: StockType,
     supplier: optionalText(100),
     qty: number("Enter the quantity as a number."),

@@ -46,6 +46,7 @@ export const mofRow = z.object({
     z.object({
       id: z.string(),
       product: z.string(),
+      product_code: z.string().nullable(),
       stock_type: StockType,
       supplier: z.string().nullable(),
       qty: z.number(),
@@ -141,6 +142,7 @@ export const draftFromMof = (row: z.infer<typeof mofRow>): MofDraft => ({
     .map((line) => ({
       id: line.id,
       product: line.product,
+      productCode: blankIfNull(line.product_code),
       stockType: line.stock_type,
       supplier: blankIfNull(line.supplier),
       qty: String(line.qty),

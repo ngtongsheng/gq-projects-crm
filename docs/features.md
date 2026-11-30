@@ -133,6 +133,8 @@ Delivery & Installation.
 - **Print DO**: an A4 Delivery Order with bill-to, deliver-to, client PO, salesperson, site contact, office contact,
   the items, Partial or Final, and the signature block. It warns, but does not stop you, when the MOF payment check or
   the DO pre-approval box is not ticked.
+- **Delivery summary**: on each MOF, what was ordered beside what its DOs list so far (postponed deliveries left
+  out), then each delivery with its DO no, date, items and what they cover, partial or final, and status.
 - **Delivery log**: on the MOF Register, one row per DO with the DO no, MOF, company, project, date, transporter, job
   scope, partial or full, passed to supplier, signed and returned, items, remarks and project delivered. It also lists
   the cancelled DO numbers. Delivery orders of a MOF the person cannot read are left out (the Marketing Director).

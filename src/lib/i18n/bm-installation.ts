@@ -121,4 +121,8 @@ export const bmInstallation: Dictionary = {
   "This DO has no DO no. yet. Issue it from the job first.":
     "DO ini belum ada no. DO. Keluarkan dari kerja dahulu.",
   "No items are on this DO yet.": "Belum ada item pada DO ini.",
+  "Delivery summary": "Ringkasan penghantaran",
+  "Ordered on the MOF": "Dipesan pada MOF",
+  "On DOs so far": "Pada DO setakat ini",
+  "No deliveries yet": "Belum ada penghantaran",
 };

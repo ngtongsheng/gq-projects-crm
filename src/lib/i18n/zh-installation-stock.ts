@@ -527,4 +527,7 @@ export const zhInstallationStock: Dictionary = {
   "This DO has no DO no. yet. Issue it from the job first.":
     "这张 DO 还没有 DO 编号。请先在工作里发出。",
   "No items are on this DO yet.": "这张 DO 还没有项目。",
+  "Delivery summary": "送货总结",
+  "Ordered on the MOF": "MOF 订购",
+  "On DOs so far": "目前 DO 已列",
 };

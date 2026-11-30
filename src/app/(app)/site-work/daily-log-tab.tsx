@@ -22,6 +22,7 @@ import {
 } from "./daily-log-data";
 import { DailyLogGrid } from "./daily-log-grid";
 import { PlanVsDonePanel } from "./plan-vs-done-panel";
+import { RemindSupervisorLink } from "./remind-supervisor-link";
 import { ReminderSettingsForm } from "./reminder-settings-form";
 import { loadSiteReminders } from "./site-reminder-data";
 
@@ -126,8 +127,16 @@ export async function DailyLogTab({
           </p>
           <ul>
             {missing.map(({ week, days }) => (
-              <li key={week.id}>
-                {week.name} – {days.map(formatDate).join(", ")}
+              <li key={week.id} className="flex flex-wrap items-center gap-2">
+                <span>
+                  {week.name} – {days.map(formatDate).join(", ")}
+                </span>
+                <RemindSupervisorLink
+                  name={week.name}
+                  reminder={reminderOf(week.id)}
+                  days={days}
+                  t={t}
+                />
               </li>
             ))}
           </ul>

@@ -186,7 +186,8 @@ Used by: MD, Sales Director, BD Director, Sales, HR & Accounts.
 
 ## Projects
 Every deal by stage from lead to job, as a board or a list, with value, area, estimated commission and the
-next action date. Overdue next actions are flagged and a project's stage changes from its card. A Site
+next action date. Overdue next actions are flagged and a project's stage changes from its card. **Add project**
+picks the customer (a salesperson's own; any for the MD and Sales Director), then opens the project form. A Site
 Supervisor sees only the projects they are on, with a Person filter over the people on those projects.
 
 Used by: MD, Sales Director, BD Director, Sales, HR & Accounts.

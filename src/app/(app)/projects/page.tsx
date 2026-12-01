@@ -23,13 +23,19 @@ import {
   type ProjectCostingLine,
 } from "../costing/project-costing-data";
 import { AccountType } from "../customers/schemas";
+import { AddProjectFromPipeline } from "./add-project-from-pipeline";
 import {
   PipelineBoard,
   PipelineList,
   type PipelineProject,
   pipelineEmpty,
 } from "./pipeline-board";
-import { canEditProject, readsOwnProjectsOnly } from "./project-access";
+import {
+  canChoosePic,
+  canEditProject,
+  readsOwnProjectsOnly,
+} from "./project-access";
+import { loadProjectCustomers } from "./project-customer-data";
 import {
   filterByPerson,
   parsePipelineFilters,
@@ -71,16 +77,18 @@ export default async function ProjectsPage({
   const filters = parsePipelineFilters(await searchParams);
   const supabase = await createClient();
 
-  const [projectsResult, team, commissionSettings] = await Promise.all([
-    supabase
-      .from("projects")
-      .select(
-        "id, contact_id, name, stage, qty_sqft, value, pic_id, support_id, commission_type, next_action, next_action_date, updated_at, contacts(name, companies(name))",
-      )
-      .order("created_at", { ascending: false }),
-    getTeamDirectory(),
-    loadCommissionSettings(),
-  ]);
+  const [projectsResult, team, commissionSettings, addCustomers] =
+    await Promise.all([
+      supabase
+        .from("projects")
+        .select(
+          "id, contact_id, name, stage, qty_sqft, value, pic_id, support_id, commission_type, next_action, next_action_date, updated_at, contacts(name, companies(name))",
+        )
+        .order("created_at", { ascending: false }),
+      getTeamDirectory(),
+      loadCommissionSettings(),
+      loadProjectCustomers(me),
+    ]);
   if (projectsResult.error) {
     throw new Error(`Could not load projects: ${projectsResult.error.message}`);
   }
@@ -143,8 +151,21 @@ export default async function ProjectsPage({
         title="Project pipeline"
         description={
           readsOwnProjectsOnly(me.jobRole)
-            ? "Your deals by stage: the ones you lead, support or passed down. Add a project from the customer's page."
-            : "Every deal by stage. Add a project from the customer's page."
+            ? "Your deals by stage: the ones you lead, support or passed down."
+            : "Every deal by stage."
+        }
+        actions={
+          addCustomers.length > 0 ? (
+            <AddProjectFromPipeline
+              customers={addCustomers}
+              team={team}
+              canChoosePic={canChoosePic(me.jobRole)}
+              me={{
+                id: me.id,
+                name: nameOf.get(me.id) ?? me.fullName ?? "Unnamed",
+              }}
+            />
+          ) : undefined
         }
       />
       <form action="/projects" className="flex flex-wrap items-center gap-2">

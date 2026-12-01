@@ -25,8 +25,7 @@ export type AddPersonState = {
 };
 
 /** Must match the message in the check_reports_to trigger. */
-const REPORTS_TO_REFUSED =
-  "A person can only report to a Sales Director or Marketing Director.";
+const REPORTS_TO_REFUSED = "This person cannot report to the one chosen.";
 
 export async function addPerson(formData: FormData): Promise<AddPersonState> {
   await requireRole("admin");
@@ -97,7 +96,7 @@ export async function addPerson(formData: FormData): Promise<AddPersonState> {
     return {
       error:
         profileError.message === REPORTS_TO_REFUSED
-          ? "They were added, but they can only report to a Sales Director or Marketing Director. Change it in Settings."
+          ? "They were added, but they cannot report to the one chosen. Change it in Settings."
           : "They were added, but their details could not be saved. Change them in Settings.",
       invite,
     };
@@ -241,7 +240,7 @@ export async function updatePersonSettings(
     .select("id");
   if (error?.message === REPORTS_TO_REFUSED) {
     return {
-      error: "They can only report to a Sales Director or Marketing Director.",
+      error: "They cannot report to the one chosen.",
     };
   }
   if (error) {

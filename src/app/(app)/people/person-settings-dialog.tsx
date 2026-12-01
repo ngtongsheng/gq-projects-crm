@@ -44,6 +44,7 @@ import {
   type PersonTargets,
   PersonTargetsFields,
 } from "./person-targets-fields";
+import { type ReportingLead, ReportsToField } from "./reports-to-field";
 
 export type PersonSettings = {
   userId: string;
@@ -73,8 +74,8 @@ export function PersonSettingsDialog({
   handovers,
 }: {
   person: PersonSettings;
-  /** Active Sales Directors and Marketing Directors. */
-  leads: Option[];
+  /** Everyone still working here who someone could report to. */
+  leads: ReportingLead[];
   /** Everyone still working here, who can receive a leaver's work. */
   recipients: Option[];
   /** What they handed over or received when someone left. */
@@ -82,6 +83,7 @@ export function PersonSettingsDialog({
 }) {
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [jobRole, setJobRole] = useState<JobRole>(person.jobRole);
 
   function save(formData: FormData) {
     startTransition(async () => {
@@ -124,7 +126,11 @@ export function PersonSettingsDialog({
             </Field>
             <Field>
               <FieldLabel htmlFor="jobRole">Job role</FieldLabel>
-              <Select name="jobRole" defaultValue={person.jobRole}>
+              <Select
+                name="jobRole"
+                value={jobRole}
+                onValueChange={(value) => setJobRole(JobRole.parse(value))}
+              >
                 <SelectTrigger id="jobRole">
                   <SelectValue />
                 </SelectTrigger>
@@ -159,16 +165,11 @@ export function PersonSettingsDialog({
               />
               <FieldLabel htmlFor="seesMargin">Sees margin and cost</FieldLabel>
             </Field>
-            <Field>
-              <FieldLabel htmlFor="reportsTo">Reports to</FieldLabel>
-              <OptionalSelect
-                id="reportsTo"
-                name="reportsTo"
-                defaultValue={person.reportsTo ?? ""}
-                options={leads.filter((lead) => lead.id !== person.userId)}
-                noneLabel="No one"
-              />
-            </Field>
+            <ReportsToField
+              jobRole={jobRole}
+              leads={leads.filter((lead) => lead.id !== person.userId)}
+              defaultValue={person.reportsTo ?? ""}
+            />
             <Field>
               <FieldLabel htmlFor="commissionMode">Commission</FieldLabel>
               <Select

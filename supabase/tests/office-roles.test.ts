@@ -183,10 +183,10 @@ describe("who a person reports to", () => {
   );
 
   it.each(["md", "support", "sales"] as const)(
-    "refuses %s as a team lead",
+    "refuses %s as a salesperson's team lead",
     async (lead) => {
       await expect(setReportsTo(lead)).rejects.toThrow(
-        /Sales Director or Marketing Director|reports_to_not_self/,
+        /cannot report to|reports_to_not_self/,
       );
     },
   );

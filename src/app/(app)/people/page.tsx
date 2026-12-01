@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/app/page-header";
 import { loadAccessOverrides } from "@/lib/auth/access-overrides";
 import {
   CommissionMode,
-  canLeadTeam,
   canSeeHr,
   isManager,
   JobRole,
@@ -121,10 +120,18 @@ export default async function PeoplePage() {
     ];
   }
 
-  // Who a person can report to: a Sales Director or Marketing Director still working here.
+  // Who someone can report to; the dialogs narrow this by the person's job role.
   const leads = rows
-    .filter((row) => row.settings.active && canLeadTeam(row.settings.jobRole))
-    .map((row) => ({ id: row.id, name: row.name ?? "Unnamed" }));
+    .filter(
+      (row) =>
+        row.settings.active &&
+        ["md", "director", "bd", "support"].includes(row.settings.jobRole),
+    )
+    .map((row) => ({
+      id: row.id,
+      name: row.name ?? "Unnamed",
+      jobRole: row.settings.jobRole,
+    }));
 
   const recipients = rows
     .filter((row) => row.settings.active)

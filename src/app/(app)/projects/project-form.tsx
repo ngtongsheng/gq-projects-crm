@@ -104,7 +104,7 @@ export function ProjectDialog(props: ProjectDialogProps) {
   );
 }
 
-function ProjectForm({
+export function ProjectForm({
   contactId,
   team,
   canChoosePic,

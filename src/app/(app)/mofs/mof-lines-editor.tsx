@@ -3,6 +3,7 @@
 import { Plus, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
@@ -15,6 +16,7 @@ import {
 import { m2ToSqft, sqftToM2 } from "@/lib/domain/area";
 import { DO_PRODUCTS } from "@/lib/domain/delivery-order";
 import { totalAreaM2 } from "@/lib/domain/mof-totals";
+import { isUnijoy, UNIJOY } from "@/lib/domain/unijoy";
 import { formatQuantity } from "@/lib/format/quantity";
 import { LineUnit, LineUnitLabel, StockType, StockTypeLabel } from "./schemas";
 
@@ -215,6 +217,20 @@ export function MofLinesEditor({
                   />
                 </Field>
               )}
+              <div className="flex items-center gap-2 pb-2">
+                <Checkbox
+                  id={id("unijoy")}
+                  checked={isUnijoy(row.supplier)}
+                  onCheckedChange={(checked) =>
+                    change(row.key, {
+                      supplier: checked === true ? UNIJOY : "",
+                    })
+                  }
+                />
+                <FieldLabel htmlFor={id("unijoy")} className="font-normal">
+                  From Unijoy
+                </FieldLabel>
+              </div>
               <p className="mr-auto pb-2 font-mono text-sm text-muted-foreground tabular-nums">
                 {otherUnit(row)}
               </p>

@@ -227,7 +227,7 @@ export const pipelineEmpty = (filtered: boolean) => (
     description={
       filtered
         ? "Try a different person or show everyone."
-        : "Add a project from a customer's page to start the pipeline."
+        : "Click Add project to start the pipeline."
     }
   />
 );

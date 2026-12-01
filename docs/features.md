@@ -186,12 +186,22 @@ Used by: MD, Sales Director, BD Director, Sales, HR & Accounts.
 
 ## Projects
 Every deal by stage from lead to job, as a board or a list, with value, area, estimated commission and the
-next action date. Overdue next actions are flagged and a project's stage changes from its card. A Site
+next action date. Overdue next actions are flagged and a project's stage changes from its card. **Add project**
+picks the customer (a salesperson's own; any for the MD and Sales Director), then opens the project form. A Site
 Supervisor sees only the projects they are on, with a Person filter over the people on those projects.
 
 Used by: MD, Sales Director, BD Director, Sales, HR & Accounts.
 
 ![Projects board with columns by pipeline stage and project cards](screenshots/projects.jpg)
+
+## Unijoy target
+The manager and Purchasing dashboards show the year's Unijoy m² (product lines ticked **From Unijoy**, orders by LOA
+date, cancelled left out) against the yearly target, which the MD or an admin sets.
+
+## Reporting lines
+**Reports to** in People offers: a Sales or Marketing Director for anyone, the Managing Director for those two
+directors, and someone in Purchasing for non-sales staff. Leave of a person who reports to Purchasing goes to that
+lead first, then the MD.
 
 ## MOF Register
 The register of client purchase orders (MOFs): the order as it comes in, then supplier orders and deliveries.

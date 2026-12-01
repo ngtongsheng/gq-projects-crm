@@ -315,15 +315,7 @@ const MOFS: MofSeed[] = [
     update: "Level 1 delivered, level 2 booked, level 3 to follow.",
     cost: 89000,
     lines: [
-      [
-        "Carpet Tile",
-        "indent",
-        "Halcyon Carpet Mills",
-        9000,
-        "sqft",
-        836.13,
-        "C5-205-300",
-      ],
+      ["Carpet Tile", "indent", "Unijoy", 9000, "sqft", 836.13, "C5-205-300"],
       ["Accessory", "stock", "Best Link Stock", 120, "pcs", 0, "L profile"],
       ["Adhesive", "stock", "Best Link Stock", 18, "pcs", 0, "ADH-TT"],
     ],

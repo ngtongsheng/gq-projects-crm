@@ -194,6 +194,10 @@ Used by: MD, Sales Director, BD Director, Sales, HR & Accounts.
 
 ![Projects board with columns by pipeline stage and project cards](screenshots/projects.jpg)
 
+## Unijoy target
+The manager and Purchasing dashboards show the year's Unijoy m² (product lines ticked **From Unijoy**, orders by LOA
+date, cancelled left out) against the yearly target, which the MD or an admin sets.
+
 ## Reporting lines
 **Reports to** in People offers: a Sales or Marketing Director for anyone, the Managing Director for those two
 directors, and someone in Purchasing for non-sales staff. Leave of a person who reports to Purchasing goes to that

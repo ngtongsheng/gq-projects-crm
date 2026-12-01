@@ -194,6 +194,11 @@ Used by: MD, Sales Director, BD Director, Sales, HR & Accounts.
 
 ![Projects board with columns by pipeline stage and project cards](screenshots/projects.jpg)
 
+## Reporting lines
+**Reports to** in People offers: a Sales or Marketing Director for anyone, the Managing Director for those two
+directors, and someone in Purchasing for non-sales staff. Leave of a person who reports to Purchasing goes to that
+lead first, then the MD.
+
 ## MOF Register
 The register of client purchase orders (MOFs): the order as it comes in, then supplier orders and deliveries.
 Salespeople see their own as My Sales. Paste from a sheet or export to CSV. HR & Accounts can read it but not

@@ -179,3 +179,12 @@ export async function loadHolidays(): Promise<Holiday[]> {
   }
   return holidayRows.parse(data);
 }
+
+/** The job role of the person the signed-in person reports to, or null. */
+export async function loadMyLeadJobRole(): Promise<JobRole | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("my_lead_job_role");
+  if (error)
+    throw new Error(`Could not load who you report to: ${error.message}`);
+  return JobRole.nullable().parse(data);
+}

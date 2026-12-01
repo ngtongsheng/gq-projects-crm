@@ -575,13 +575,10 @@ describe("updatePersonSettings", () => {
     vi.mocked(getCurrentProfile).mockResolvedValue(profile("admin"));
     fakeSettingsClient(0, {
       code: "23514",
-      message:
-        "A person can only report to a Sales Director or Marketing Director.",
+      message: "This person cannot report to the one chosen.",
     });
     const result = await updatePersonSettings(personForm(validSettings));
-    expect(result.error).toBe(
-      "They can only report to a Sales Director or Marketing Director.",
-    );
+    expect(result.error).toBe("They cannot report to the one chosen.");
   });
 
   it("never writes profiles.yearly_target; targets go to the per-year table", async () => {

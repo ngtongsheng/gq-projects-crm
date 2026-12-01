@@ -32,6 +32,7 @@ import {
 } from "./pipeline-board";
 import {
   canChoosePic,
+  canCreateProject,
   canEditProject,
   readsOwnProjectsOnly,
 } from "./project-access";
@@ -155,7 +156,8 @@ export default async function ProjectsPage({
             : "Every deal by stage."
         }
         actions={
-          addCustomers.length > 0 ? (
+          // Shown even before they own a customer: the dialog says how to add one.
+          canCreateProject(me.jobRole, true) ? (
             <AddProjectFromPipeline
               customers={addCustomers}
               team={team}

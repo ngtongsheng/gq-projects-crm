@@ -12,6 +12,8 @@ import type { Translate } from "@/lib/i18n/translate";
 import { DoNumberingDialog } from "../installation/do-numbering-dialog";
 import { JobScopeLabel } from "../mofs/schemas";
 import type { CancelledDoNumber, DeliveryLogRow } from "./delivery-log-data";
+import { DoEditButtons } from "./do-edit-buttons";
+import type { DoEditing } from "./do-editing-data";
 
 type DeliveryLogProps = {
   t: Translate;
@@ -21,6 +23,8 @@ type DeliveryLogProps = {
   today: string;
   canSchedule: boolean;
   canSetNextNo: boolean;
+  /** What the Items and Edit buttons need; absent for people who cannot edit DOs. */
+  editing?: DoEditing;
 };
 
 /** One line per DO on the Delivery orders page (demo: Delivery log, 14 columns). */
@@ -32,6 +36,7 @@ export function DeliveryLog({
   today,
   canSchedule,
   canSetNextNo,
+  editing,
 }: DeliveryLogProps) {
   const notSigned = rows.filter(
     (row) => row.jobStatus === "done" && !row.signedReturned,
@@ -195,14 +200,20 @@ export function DeliveryLog({
           {
             key: "print",
             header: "",
-            cell: (row) =>
-              row.doNo ? (
-                <Button asChild size="sm" variant="outline">
-                  <Link href={`/installation/do/${row.jobId}`}>
-                    {t("Print DO")}
-                  </Link>
-                </Button>
-              ) : null,
+            cell: (row) => (
+              <div className="flex items-center gap-2">
+                {row.doNo && (
+                  <Button asChild size="sm" variant="outline">
+                    <Link href={`/installation/do/${row.jobId}`}>
+                      {t("Print DO")}
+                    </Link>
+                  </Button>
+                )}
+                {editing && (
+                  <DoEditButtons editing={editing} jobId={row.jobId} />
+                )}
+              </div>
+            ),
           },
         ]}
       />

@@ -8,6 +8,7 @@ import { loadRegister } from "../mofs/mof-data";
 import { seesOnlyOwnMofs } from "../mofs/mof-filters";
 import { DeliveryLog } from "./delivery-log";
 import { deliveriesVisibleTo, loadDeliveryLog } from "./delivery-log-data";
+import { loadDoEditing } from "./do-editing-data";
 
 export const metadata: Metadata = { title: "Delivery orders" };
 
@@ -19,6 +20,12 @@ export default async function DeliveryOrdersPage() {
     seesOnlyOwnMofs(me.jobRole) ? loadRegister() : [],
   ]);
 
+  const rows = deliveriesVisibleTo(deliveries.rows, me, register);
+  const canSchedule = canScheduleJobs(me.jobRole);
+  const editing = canSchedule
+    ? await loadDoEditing(rows, me.jobRole === "md")
+    : undefined;
+
   return (
     <div className="flex flex-col gap-4">
       <PageHeader
@@ -27,11 +34,12 @@ export default async function DeliveryOrdersPage() {
       />
       <DeliveryLog
         t={t}
-        rows={deliveriesVisibleTo(deliveries.rows, me, register)}
+        rows={rows}
+        editing={editing}
         cancelled={deliveries.cancelled}
         nextNo={deliveries.nextNo}
         today={todayMyt()}
-        canSchedule={canScheduleJobs(me.jobRole)}
+        canSchedule={canSchedule}
         canSetNextNo={canSetNextDoNumber(me.jobRole)}
       />
     </div>

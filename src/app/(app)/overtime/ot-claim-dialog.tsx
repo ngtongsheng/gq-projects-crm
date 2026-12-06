@@ -124,6 +124,7 @@ export function OtClaimDialog({ mofs, today }: OtClaimDialogProps) {
                   id="otFrom"
                   name="fromTime"
                   type="time"
+                  step={900}
                   value={fromTime}
                   onChange={(event) => setFromTime(event.target.value)}
                   required
@@ -135,6 +136,7 @@ export function OtClaimDialog({ mofs, today }: OtClaimDialogProps) {
                   id="otTo"
                   name="toTime"
                   type="time"
+                  step={900}
                   value={toTime}
                   onChange={(event) => setToTime(event.target.value)}
                   required

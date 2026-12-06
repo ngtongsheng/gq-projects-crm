@@ -182,7 +182,6 @@ export const zhInstallationStock: Dictionary = {
   Partial: "部分",
   "signed and returned": "已签回",
   "not yet returned": "未签回",
-  "Delivery log": "送货记录",
   "DOs ·": "张 DO ·",
   "delivered, not yet signed · next running no.":
     "张已送达未签回 · 下一个流水号",

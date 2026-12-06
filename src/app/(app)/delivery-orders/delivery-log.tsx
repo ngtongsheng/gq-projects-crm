@@ -10,8 +10,8 @@ import {
 import { formatDate, formatDateTime } from "@/lib/format/date";
 import type { Translate } from "@/lib/i18n/translate";
 import { DoNumberingDialog } from "../installation/do-numbering-dialog";
+import { JobScopeLabel } from "../mofs/schemas";
 import type { CancelledDoNumber, DeliveryLogRow } from "./delivery-log-data";
-import { JobScopeLabel } from "./schemas";
 
 type DeliveryLogProps = {
   t: Translate;
@@ -23,7 +23,7 @@ type DeliveryLogProps = {
   canSetNextNo: boolean;
 };
 
-/** One line per DO on the MOF register (demo: Delivery log, 14 columns). */
+/** One line per DO on the Delivery orders page (demo: Delivery log, 14 columns). */
 export function DeliveryLog({
   t,
   rows,
@@ -38,11 +38,8 @@ export function DeliveryLog({
   ).length;
 
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <h2 className="font-heading text-base font-medium">
-          {t("Delivery log")}
-        </h2>
         <span className="font-mono text-sm tabular-nums text-muted-foreground">
           {rows.length} {t("DOs ·")} {notSigned}{" "}
           {t("delivered, not yet signed · next running no.")}{" "}

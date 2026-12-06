@@ -14,6 +14,7 @@ const SCREEN_GUIDE: Partial<Record<PageKey, string>> = {
   cust: "Customer records and contacts. Everyone can look up any customer; the owner or a manager changes it, and anyone else can ask for ownership from here.",
   proj: "Projects moving through the pipeline, from first contact to job.",
   mof: "The MOF register: client purchase orders as they come in, then supplier orders and deliveries.",
+  do: "Every delivery order (DO): which MOF it is for, when it goes, whether it is signed and returned, and the next running number.",
   site: "Site visits, actions needed, handover forms and balance stock, logged by site supervisors.",
   tools:
     "Quick calculators for wallpaper and vinyl sheet ordering quantities, and A4 forms to print, blank or filled from an MOF.",

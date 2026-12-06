@@ -34,6 +34,7 @@ const DEFAULT_NAV: Record<string, { person: Viewer; keys: PageKey[] }> = {
       "proj",
       "cost",
       "mof",
+      "do",
       "site",
       "stock",
       "tuft",
@@ -58,6 +59,7 @@ const DEFAULT_NAV: Record<string, { person: Viewer; keys: PageKey[] }> = {
       "cust",
       "proj",
       "cost",
+      "do",
       "site",
       "stock",
       "tuft",
@@ -145,6 +147,7 @@ const DEFAULT_NAV: Record<string, { person: Viewer; keys: PageKey[] }> = {
       "proj",
       "cost",
       "mof",
+      "do",
       "site",
       "stock",
       "tuft",
@@ -218,6 +221,7 @@ const DEFAULT_NAV: Record<string, { person: Viewer; keys: PageKey[] }> = {
       "dash",
       "cost",
       "mof",
+      "do",
       "inst",
       "site",
       "stock",
@@ -255,6 +259,7 @@ describe("navPagesFor: defaults", () => {
       "Dashboard",
       "Costing",
       "MOF Register",
+      "Delivery orders",
       "Delivery & Installation",
       "Site Work",
       "Stock",
@@ -418,6 +423,47 @@ describe("Custom samples and Marketing expense", () => {
       true,
     );
     expect(accessAllowed("site", "tuft", { site: { tuft: true } })).toBe(true);
+  });
+});
+
+describe("Delivery orders", () => {
+  const page = (person: Viewer, overrides = {}) =>
+    navPagesFor(person, overrides).find((entry) => entry.key === "do");
+
+  it("opens by default for the MD, directors, sales support and accounts", () => {
+    for (const role of ["md", "director", "support", "accounts"] as const) {
+      expect(page(viewer(role))).toEqual({
+        key: "do",
+        label: "Delivery orders",
+        href: "/delivery-orders",
+        group: "main",
+      });
+    }
+  });
+
+  it("stays closed for everyone else", () => {
+    for (const role of [
+      "bd",
+      "sales",
+      "site",
+      "ssup",
+      "designer",
+      "marketing",
+    ] as const) {
+      expect(canOpenPage(viewer(role), "do", {})).toBe(false);
+    }
+    expect(
+      canOpenPage(viewer("sales", { arrangesStock: true }), "do", {}),
+    ).toBe(false);
+  });
+
+  it("lets the MD give it to another role or take it away", () => {
+    expect(canOpenPage(viewer("sales"), "do", { sales: { do: true } })).toBe(
+      true,
+    );
+    expect(
+      canOpenPage(viewer("support"), "do", { support: { do: false } }),
+    ).toBe(false);
   });
 });
 

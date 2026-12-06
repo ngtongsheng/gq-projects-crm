@@ -299,6 +299,7 @@ function failure(
 function revalidateJob(mofId: string) {
   revalidatePath(`/mofs/${mofId}`);
   revalidatePath("/installation");
+  revalidatePath("/delivery-orders");
 }
 
 /**

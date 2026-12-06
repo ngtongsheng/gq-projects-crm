@@ -160,6 +160,7 @@ function BookingForm({
               id="bookingTime"
               name="startTime"
               type="time"
+              step={900}
               className="font-mono"
               defaultValue={DEFAULT_BOOKING_TIME}
               required

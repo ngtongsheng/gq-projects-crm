@@ -62,7 +62,6 @@ export function toJobRow(
       ? {
           runningNo: order.running_no ?? "",
           transporter: order.transporter ?? "",
-          deliveredOn: order.delivered_on ?? "",
           items: order.items ?? "",
           doDate: order.do_date ?? "",
           isFinal: order.is_final,

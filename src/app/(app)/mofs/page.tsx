@@ -1,4 +1,4 @@
-import { Calculator, FileText, Plus, Search } from "lucide-react";
+import { Calculator, FileText, Pencil, Plus, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DataTable } from "@/components/app/data-table";
@@ -229,6 +229,22 @@ export default async function MofRegisterPage({
               </div>
             ),
           },
+          ...(canEdit
+            ? [
+                {
+                  key: "edit",
+                  header: "",
+                  cell: (row: (typeof rows)[number]) => (
+                    <Button asChild variant="outline" size="sm">
+                      <Link href={`/mofs/${row.id}`}>
+                        <Pencil data-icon="inline-start" />
+                        Edit
+                      </Link>
+                    </Button>
+                  ),
+                },
+              ]
+            : []),
         ]}
       />
     </div>

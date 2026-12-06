@@ -3,7 +3,11 @@ import { sumRm } from "@/lib/format/money";
 import { roundQuantity } from "@/lib/format/quantity";
 
 export type StockType = "stock" | "indent" | "custom";
-export type LineUnit = "sqft" | "m2" | "roll" | "pcs";
+export type LineUnit = "sqft" | "m2" | "roll" | "pcs" | "ls" | "ft_run" | "m";
+
+/** Units whose area cannot be worked out from the quantity, so it is keyed in (lump sum has none). */
+export const keysAreaByHand = (unit: LineUnit): boolean =>
+  unit === "roll" || unit === "pcs" || unit === "ft_run" || unit === "m";
 
 /** An order this big needs a supplier PO even when every line is ex stock. */
 export const BIG_ORDER_M2 = 1000;

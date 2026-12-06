@@ -71,7 +71,6 @@ export type JobRow = {
   order: {
     runningNo: string;
     transporter: string;
-    deliveredOn: string;
     items: string;
     /** The date printed on the DO; empty means the job's start date. */
     doDate: string;
@@ -283,6 +282,7 @@ export function JobForm({
               id="startTime"
               name="startTime"
               type="time"
+              step={900}
               className="font-mono"
               defaultValue={job?.startTime}
             />
@@ -416,17 +416,6 @@ export function JobForm({
                 <FieldDescription>
                   {t("Left empty, the job's start date is printed.")}
                 </FieldDescription>
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="deliveredOn">
-                  {t("Delivered on")}
-                </FieldLabel>
-                <Input
-                  id="deliveredOn"
-                  name="deliveredOn"
-                  type="date"
-                  defaultValue={order?.deliveredOn}
-                />
               </Field>
             </div>
             <Field orientation="horizontal">

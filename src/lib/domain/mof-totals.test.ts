@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  keysAreaByHand,
   lineAreaM2,
   needsSupplierPo,
   orderTotal,
@@ -24,6 +25,21 @@ describe("lineAreaM2", () => {
 
   it("converts sqft lines to m2", () => {
     expect(lineAreaM2({ qty: 1000, unit: "sqft", areaM2: 0 })).toBe(92.9);
+  });
+
+  it("uses the keyed-in area for running feet and metres, and none for a lump sum", () => {
+    expect(lineAreaM2({ qty: 80, unit: "ft_run", areaM2: 12 })).toBe(12);
+    expect(lineAreaM2({ qty: 30, unit: "m", areaM2: 9 })).toBe(9);
+    expect(lineAreaM2({ qty: 1, unit: "ls", areaM2: 0 })).toBe(0);
+  });
+
+  it("asks for the area only on units that cannot work it out", () => {
+    expect(keysAreaByHand("roll")).toBe(true);
+    expect(keysAreaByHand("ft_run")).toBe(true);
+    expect(keysAreaByHand("m")).toBe(true);
+    expect(keysAreaByHand("ls")).toBe(false);
+    expect(keysAreaByHand("sqft")).toBe(false);
+    expect(keysAreaByHand("m2")).toBe(false);
   });
 
   it("uses the keyed-in area for rolls and pieces", () => {

@@ -30,7 +30,15 @@ export const StockTypeLabel: Record<StockType, string> = {
   custom: "Custom made",
 };
 
-export const LineUnit = z.enum(["m2", "sqft", "roll", "pcs"]);
+export const LineUnit = z.enum([
+  "m2",
+  "sqft",
+  "roll",
+  "pcs",
+  "ls",
+  "ft_run",
+  "m",
+]);
 export type LineUnit = z.infer<typeof LineUnit>;
 
 export const LineUnitLabel: Record<LineUnit, string> = {
@@ -38,6 +46,9 @@ export const LineUnitLabel: Record<LineUnit, string> = {
   sqft: "sqft",
   roll: "roll",
   pcs: "pcs",
+  ls: "ls",
+  ft_run: "ft.run",
+  m: "m",
 };
 
 /** The four checks ticked before an order proceeds, keyed by their column names. */

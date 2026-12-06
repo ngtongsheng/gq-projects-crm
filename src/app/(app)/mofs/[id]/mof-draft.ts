@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { keysAreaByHand } from "@/lib/domain/mof-totals";
 import { todayMyt } from "@/lib/format/date";
 import { AccountType } from "../../customers/schemas";
 import type { MofDraft } from "../mof-form";
@@ -147,8 +148,7 @@ export const draftFromMof = (row: z.infer<typeof mofRow>): MofDraft => ({
       supplier: blankIfNull(line.supplier),
       qty: String(line.qty),
       unit: line.unit,
-      // Area units work the area out from qty; only rolls and pieces keep a keyed-in area.
-      areaM2:
-        line.unit === "roll" || line.unit === "pcs" ? String(line.area_m2) : "",
+      // Area units work the area out from qty; the other units keep a keyed-in area.
+      areaM2: keysAreaByHand(line.unit) ? String(line.area_m2) : "",
     })),
 });

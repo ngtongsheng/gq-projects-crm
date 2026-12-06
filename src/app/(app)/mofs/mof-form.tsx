@@ -342,7 +342,8 @@ export function MofForm({
 
         <Section title="Products in this MOF">
           <FieldDescription>
-            One line per product, each with its own stock type and supplier.
+            One line per product: product, SKU, quantity, and whether it comes
+            from Unijoy.
           </FieldDescription>
           <MofLinesEditor initialLines={draft.lines} disabled={!canEdit} />
         </Section>

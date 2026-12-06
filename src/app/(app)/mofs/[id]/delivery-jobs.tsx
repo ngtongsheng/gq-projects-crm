@@ -183,7 +183,6 @@ export function DeliveryJobs({
                       {dialog && (
                         <DoLinesDialog
                           mofId={mofId}
-                          mofNo={mofNo}
                           jobId={row.id}
                           lines={doLines.get(row.id) ?? []}
                           ordered={ordered}

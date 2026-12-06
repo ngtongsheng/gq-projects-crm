@@ -125,4 +125,12 @@ export const bmInstallation: Dictionary = {
   "Ordered on the MOF": "Dipesan pada MOF",
   "On DOs so far": "Pada DO setakat ini",
   "No deliveries yet": "Belum ada penghantaran",
+  "Type how many go on this DO. Leave a product empty if it is not on this delivery.":
+    "Taip berapa yang dihantar dengan DO ini. Biarkan kosong jika produk tiada dalam penghantaran ini.",
+  Ordered: "Dipesan",
+  "Earlier DOs": "DO terdahulu",
+  Left: "Baki",
+  "On this DO": "Pada DO ini",
+  "More than what is left on the MOF.": "Lebih daripada baki pada MOF.",
+  "Other items (not on the MOF)": "Item lain (tiada pada MOF)",
 };

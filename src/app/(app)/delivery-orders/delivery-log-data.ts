@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { JobRole } from "@/lib/auth/job-role";
 import { getTeamDirectory } from "@/lib/auth/team-directory";
 import { positionAmongMofDos } from "@/lib/domain/delivery-order";
 import {
@@ -10,7 +11,12 @@ import {
 } from "@/lib/domain/delivery-status";
 import { createClient } from "@/lib/supabase/server";
 import { loadNextDoNumber } from "../installation/do-data";
-import { JobScope } from "./schemas";
+import {
+  type Filterable,
+  seesOnlyOwnMofs,
+  visibleMofs,
+} from "../mofs/mof-filters";
+import { JobScope } from "../mofs/schemas";
 
 export type DeliveryLogRow = {
   jobId: string;
@@ -77,6 +83,20 @@ export function readableDeliveryOrders(data: unknown) {
     .flatMap(({ mofs, ...order }) => (mofs ? [{ ...order, mofs }] : []));
 }
 
+/**
+ * A salesperson sees only the DOs of their own MOFs, as on the register; everyone else who may
+ * open the page sees every DO. `register` is only read for a salesperson.
+ */
+export function deliveriesVisibleTo<Row extends { mofId: string }>(
+  rows: Row[],
+  me: { id: string; jobRole: JobRole },
+  register: (Filterable & { id: string })[],
+): Row[] {
+  if (!seesOnlyOwnMofs(me.jobRole)) return rows;
+  const ownIds = new Set(visibleMofs(register, me, {}).map((mof) => mof.id));
+  return rows.filter((row) => ownIds.has(row.mofId));
+}
+
 const cancelledRows = z.array(
   z.object({
     running_no: z.string(),
@@ -88,7 +108,7 @@ const cancelledRows = z.array(
 
 /**
  * Every delivery's DO, newest first, with the numbers cancelled for good and the number the
- * next DO gets. Callers narrow the rows to the MOFs the person may see.
+ * next DO gets. Callers narrow the rows with `deliveriesVisibleTo`.
  */
 export async function loadDeliveryLog(): Promise<{
   rows: DeliveryLogRow[];

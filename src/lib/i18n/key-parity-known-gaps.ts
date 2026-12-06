@@ -284,7 +284,6 @@ export const KNOWN_MISSING_IN_BM: readonly string[] = [
   "Delivered on",
   "Delivered on earlier DOs:",
   "Delivery & installation",
-  "Delivery log",
   "Delivery method",
   "Demo user",
   "Description (optional)",

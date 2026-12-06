@@ -457,6 +457,21 @@ describe("Delivery orders", () => {
     ).toBe(false);
   });
 
+  it("sits directly below the MOF register for everyone who has both", () => {
+    const below = (person: Viewer, overrides = {}) => {
+      const keys = navKeys(person, overrides);
+      return keys[keys.indexOf("mof") + 1];
+    };
+    expect(below(viewer("md"))).toBe("do");
+    expect(below(viewer("support"))).toBe("do");
+    expect(below(viewer("accounts"))).toBe("do");
+    // Given the MOF register after the defaults were set, Delivery orders still follows it.
+    expect(below(viewer("director"), { director: { mof: true } })).toBe("do");
+    expect(below(viewer("sales"), { sales: { mof: true, do: true } })).toBe(
+      "do",
+    );
+  });
+
   it("lets the MD give it to another role or take it away", () => {
     expect(canOpenPage(viewer("sales"), "do", { sales: { do: true } })).toBe(
       true,

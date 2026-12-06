@@ -35,10 +35,10 @@ type Row = LineDraft & { key: number };
 
 /**
  * The same columns for the heading and every line: item no., product, SKU, qty, unit, Unijoy, remove.
- * Only a wide screen has room for one line; a narrower one puts qty, unit and Unijoy on a second line.
+ * A phone has no room for one line, so qty, unit and Unijoy drop to a second line there.
  */
 const LINE_COLUMNS =
-  "xl:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)_6rem_6rem_7rem_2.25rem]";
+  "sm:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)_6rem_6rem_7rem_2.25rem]";
 
 /** A new line counts as an indent; the form has no stock type box, so only saved lines differ. */
 export const blankLine = (): LineDraft => ({
@@ -107,7 +107,7 @@ export function MofLinesEditor({
     <div className="flex flex-col gap-3">
       <input type="hidden" name="lines" value={JSON.stringify(posted)} />
       <div
-        className={`hidden gap-2 px-3 text-xs text-muted-foreground xl:grid ${LINE_COLUMNS}`}
+        className={`hidden gap-2 px-3 text-xs text-muted-foreground sm:grid ${LINE_COLUMNS}`}
       >
         <span>No.</span>
         <span>Product</span>
@@ -161,7 +161,7 @@ export function MofLinesEditor({
                 placeholder="e.g. C5-205-300"
                 maxLength={40}
               />
-              <div className="col-span-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)_2.25rem] items-center gap-2 pl-10 xl:contents">
+              <div className="col-span-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)_2.25rem] items-center gap-2 pl-10 sm:contents">
                 <Input
                   id={id("qty")}
                   aria-label="Qty"

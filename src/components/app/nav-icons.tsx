@@ -98,6 +98,12 @@ const ICONS: Record<SidebarKey, ReactNode> = {
       <path d="M14 3v5h5M9 13h6M9 17h6" />
     </>
   ),
+  do: (
+    <>
+      <path d="M12 2.8 20 7v10l-8 4.2L4 17V7z" />
+      <path d="M4 7l8 4.2L20 7M12 11.2v10M8 4.9l8 4.2" />
+    </>
+  ),
   site: (
     <path d="M2 18h20M4 18v-2a8 8 0 0 1 16 0v2M10 6.5V10M14 6.5V10M9.5 6h5" />
   ),

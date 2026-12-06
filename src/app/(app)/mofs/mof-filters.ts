@@ -19,7 +19,7 @@ export function parseMofFilters(
 export const seesOnlyOwnMofs = (jobRole: JobRole): boolean =>
   jobRole === "bd" || jobRole === "sales";
 
-type Filterable = {
+export type Filterable = {
   stage: MofStage;
   salespersonId: string;
   secondSalespersonId: string | null;

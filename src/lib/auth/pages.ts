@@ -18,6 +18,7 @@ export const PageKey = z.enum([
   "proj",
   "cost",
   "mof",
+  "do",
   "site",
   "stock",
   "coll",
@@ -216,6 +217,14 @@ const PAGES: Record<PageKey, Page> = {
     group: "main",
     built: true,
   },
+  do: {
+    key: "do",
+    matrixLabel: "Delivery orders",
+    label: fixed("Delivery orders"),
+    href: fixed("/delivery-orders"),
+    group: "main",
+    built: true,
+  },
   site: {
     key: "site",
     matrixLabel: "Site Work",
@@ -294,6 +303,7 @@ const SALES_PAGES: readonly PageKey[] = [
   "proj",
   "cost",
   "mof",
+  "do",
   "site",
   "stock",
   "tuft",
@@ -324,6 +334,7 @@ const ROLE_PAGES: Record<RoleKey, readonly PageKey[]> = {
     "dash",
     "cost",
     "mof",
+    "do",
     "inst",
     "site",
     "stock",
@@ -339,8 +350,9 @@ const SITE_SELLING_PAGES: readonly PageKey[] = ["cust", "proj", "coll", "comm"];
 
 /** The demo's ACCESS0: defaults that differ from the role's page list. */
 const DEFAULT_OVERRIDES: AccessOverrides = {
-  sales: { mof: false },
-  arrange: { mof: false },
+  sales: { mof: false, do: false },
+  arrange: { mof: false, do: false },
+  bd: { do: false },
   director: { mof: false },
   site: { cost: false },
 };

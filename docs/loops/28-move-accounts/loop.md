@@ -24,7 +24,7 @@ the one-off files are gone.
 |---|---|---|---|---|
 | 01 | Vercel claim script | done | | standard |
 | 02 | `move-accounts` skill for her Claude | done | 01 | standard |
-| 03 | After the meeting: docs to the new owners, remove the one-off files | blocked: owner actions B and C | 01, 02 | standard |
+| 03 | After the meeting: docs to the new owners, remove the one-off files | done | 01, 02 | standard |
 <!-- status: todo | in-progress | done | blocked: <reason> -->
 ## Owner actions
 **A. Before the meeting (after #02)**
@@ -57,3 +57,6 @@ Transfer on both projects, run the claim script and send her the link. Commands 
 2026-12-10 · - · note · test org is named "GQ Projects Dev" (not "GQ Projects Test"); #03 docs use the real name
 2026-12-10 · - · note · invites arrived as Developer; owner had her change them to Administrator before the transfer
 2026-12-10 · - · loop 27 pushed to main (66affd8); deployed from her Vercel team gq-projects1, address unchanged, live 200 · token write access still untested (Migrate prod runs only on migration changes); then #03
+2026-12-10 · - · owner approved: deleted Vercel token "Vicky CRM migration"; set `AUTH_DEV_REDIRECT_URLS` to gq-projects1; Auth config run 48469821607 green on DEV and PROD · token write access proven
+2026-12-10 · #03 · decision · docs/debt.md rows made false by the move were corrected; handover-migration.md dropped the unused restore steps · keep docs true
+2026-12-10 · #03 · done; check, typecheck, 3394 tests pass; no one-off references outside docs/loops · owner pushes branch to main

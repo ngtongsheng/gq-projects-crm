@@ -1,19 +1,23 @@
 # Environments
 
-Status: Supabase, GitHub secrets and Vercel (project, env vars, auth URLs) are set up. Merging to `main` deploys; a migration on `main` first dumps prod, then applies.
+Status: Supabase, GitHub secrets and Vercel (project, env vars, auth URLs) are set up. Merging to `main` deploys; a migration on `main` first dumps prod, then applies. Supabase and Vercel moved to Vicky's accounts on 2026-12-10
+(`docs/handover-migration.md`).
 
-Vercel project: `gq-projects-crm` (team `ng-tong-shengs-projects`, Hobby), linked to GitHub `ngtongsheng/gq-projects-crm`, production branch `main`.
+Vercel project: `gq-projects-crm` (Vicky's team "GQ Projects", slug `gq-projects1`, Pro), linked to GitHub `ngtongsheng/gq-projects-crm`, production branch `main`. Tong Sheng has no seat on the team: for Vercel work he signs in to her account or instructs her agent.
 
 | Environment | Where it runs | URL | Database | Env vars come from |
 |---|---|---|---|---|
 | Local | `pnpm dev` | `http://localhost:3000` | Supabase `gq-crm-dev` | `.env.development` (committed, public values only) |
-| Preview | Vercel preview per branch/PR | `https://gq-projects-crm-git-<branch>-ng-tong-shengs-projects.vercel.app` (read from the Vercel bot comment on the PR) | Supabase `gq-crm-dev` | Vercel env, Preview + Development scope |
+| Preview | Vercel preview per branch/PR | `https://gq-projects-crm-git-<branch>-gq-projects1.vercel.app` (read from the Vercel bot comment on the PR) | Supabase `gq-crm-dev` | Vercel env, Preview + Development scope |
 | Production | Vercel, branch `main` | `https://gq-projects-crm.vercel.app` | Supabase `gq-crm-prod` | Vercel env, Production scope |
 
-| Supabase project | Region | Ref | API URL | Dashboard auth settings |
-|---|---|---|---|---|
-| `gq-crm-dev` | Singapore (`ap-southeast-1`) | `heobsflkmqwkesfgbehz` | `https://heobsflkmqwkesfgbehz.supabase.co` | Public sign-ups off. Site URL `http://localhost:3000`; redirect allow-list `http://localhost:3000/**` and `https://gq-projects-crm-*-ng-tong-shengs-projects.vercel.app/**` |
-| `gq-crm-prod` | Singapore (`ap-southeast-1`) | `jepoalodqfrgeddzpfgz` | `https://jepoalodqfrgeddzpfgz.supabase.co` | Public sign-ups off. Site URL `https://gq-projects-crm.vercel.app` |
+| Supabase project | Org (plan) | Region | Ref | API URL | Dashboard auth settings |
+|---|---|---|---|---|---|
+| `gq-crm-dev` | "GQ Projects Dev" (Free) | Singapore (`ap-southeast-1`) | `heobsflkmqwkesfgbehz` | `https://heobsflkmqwkesfgbehz.supabase.co` | Public sign-ups off. Site URL `http://localhost:3000`; redirect allow-list `http://localhost:3000/**` and `https://gq-projects-crm-*-gq-projects1.vercel.app/**` |
+| `gq-crm-prod` | "GQ Projects" (Pro) | Singapore (`ap-southeast-1`) | `jepoalodqfrgeddzpfgz` | `https://jepoalodqfrgeddzpfgz.supabase.co` | Public sign-ups off. Site URL `https://gq-projects-crm.vercel.app` |
+
+Vicky owns both Supabase organizations; Tong Sheng is Administrator in both. Supabase offered a free upgrade of the live
+database to Micro compute; it has not been applied.
 
 ## Variables
 
@@ -97,8 +101,8 @@ Owner check after sending the values, on your Mac in the main checkout: `pnpm co
 
 ## The private dev repo
 
-`ngtongsheng/gq-dev-private` is a private repo for dev-only material that must not sit in the public CRM repo (Vercel
-Hobby blocks deploys of private repos, `docs/debt.md`). Today it holds `crm/.env.dev` with the test copy's
+`ngtongsheng/gq-dev-private` is a private repo for dev-only material that must not sit in the public CRM repo (why it is
+still public: `docs/debt.md`). Today it holds `crm/.env.dev` with the test copy's
 `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_DEV_DB_URL`; never live app values. The owner pushes it with
 `node scripts/agent/upload-dev-keys.mjs` from the main checkout (reads his `.env.local`, refuses a live app key). `vicky-gq`
 is a collaborator; `pnpm --silent catch-up` accepts the invite and merges the keys into her `.env.local`. GitHub
@@ -127,7 +131,7 @@ collapsed blocks, so you can act without asking her.
 
 Repo variables (not secret): `AUTH_DEV_SITE_URL`, `AUTH_DEV_REDIRECT_URLS`, `AUTH_PROD_SITE_URL`, `AUTH_PROD_REDIRECT_URLS`.
 
-`SUPABASE_ACCESS_TOKEN` is a full-account Supabase token (`gq-crm-github-ci`) that expires after 90 days. `health.yml` checks it twice a week and opens an `Urgent:` issue before it bites. To renew, create a new token at supabase.com/dashboard/account/tokens and run `gh secret set SUPABASE_ACCESS_TOKEN`.
+`SUPABASE_ACCESS_TOKEN` is a full-account token of Tong Sheng's Supabase account (`gq-crm-github-ci`) that expires after 90 days. It reaches both projects because he is Administrator in both of Vicky's organizations. `health.yml` checks it twice a week and opens an `Urgent:` issue before it bites. To renew, create a new token at supabase.com/dashboard/account/tokens and run `gh secret set SUPABASE_ACCESS_TOKEN`.
 
 `SUPABASE_DEV_DB_PASSWORD` is also what the owner sends Vicky (below). If it is lost, reset it in the `gq-crm-dev` dashboard (Database settings), run `gh secret set SUPABASE_DEV_DB_PASSWORD`, and send her the new one.
 
@@ -140,7 +144,7 @@ Workflows live in `.github/workflows/`. Node and pnpm versions come from `mise.t
 | `checks.yml` | pull request (also on label add/remove) | `checks` (biome, typecheck, test, build), `migration-guard` (label `data-loss-approved` sets `DATA_LOSS_APPROVED`), `migrate-dev` (needs the guard; pushes to `gq-crm-dev` only when the PR changes `supabase/migrations/`, otherwise does nothing) |
 | `migrate-prod.yml` | push to `main` touching `supabase/migrations/**` | `backup` (runs `backup.yml`; a failed dump stops here), then `migrate-prod` (`supabase db push` to `gq-crm-prod`, one run at a time, never cancelled) |
 | `backup.yml` | nightly 18:00 UTC, manual, and called by `migrate-prod` | `backup-prod`: `supabase db dump` of schema and data to the Actions artifact `prod-backup-encrypted` (GPG, AES256, passphrase in the `BACKUP_PASSPHRASE` secret), kept 30 days. The repo is public, so the dump is only ever uploaded encrypted |
-| `health.yml` | Mondays and Thursdays 01:00 UTC, manual (`simulate_failure` input tests the report) | sends each project a request through its REST API (Supabase counts API and database activity, see the pausing doc at supabase.com/docs/guides/platform/pausing, so Free projects are not paused after 7 low-activity days), runs a database query as a bonus, and checks `SUPABASE_ACCESS_TOKEN`; any failure opens or updates an `Urgent: CRM health check failed` issue assigned to the owner, label `from:crm` |
+| `health.yml` | Mondays and Thursdays 01:00 UTC, manual (`simulate_failure` input tests the report) | sends each project a request through its REST API (Supabase counts API and database activity, see the pausing doc at supabase.com/docs/guides/platform/pausing, so the Free test copy is not paused after 7 low-activity days; the Pro live database never pauses), runs a database query as a bonus, and checks `SUPABASE_ACCESS_TOKEN`; any failure opens or updates an `Urgent: CRM health check failed` issue assigned to the owner, label `from:crm` |
 
 Vercel deploys from its own GitHub integration, not from these workflows. Migrations and the Vercel prod build run in parallel on merge (see `docs/debt.md`).
 

@@ -56,3 +56,4 @@ Transfer on both projects, run the claim script and send her the link. Commands 
 2026-12-10 · - · meeting: both Supabase projects transferred in Chrome; live app 200, health run 48463302994 green · Vercel next
 2026-12-10 · - · note · test org is named "GQ Projects Dev" (not "GQ Projects Test"); #03 docs use the real name
 2026-12-10 · - · note · invites arrived as Developer; owner had her change them to Administrator before the transfer
+2026-12-10 · - · loop 27 pushed to main (66affd8); deployed from her Vercel team gq-projects1, address unchanged, live 200 · token write access still untested (Migrate prod runs only on migration changes); then #03

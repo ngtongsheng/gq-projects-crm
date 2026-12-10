@@ -22,8 +22,8 @@ the one-off files are gone.
 ## Tasks
 | # | Task | Status | Depends | Tier |
 |---|---|---|---|---|
-| 01 | Vercel claim script | todo | | standard |
-| 02 | `move-accounts` skill for her Claude | todo | 01 | standard |
+| 01 | Vercel claim script | done | | standard |
+| 02 | `move-accounts` skill for her Claude | in-progress | 01 | standard |
 | 03 | After the meeting: docs to the new owners, remove the one-off files | blocked: owner actions B and C | 01, 02 | standard |
 <!-- status: todo | in-progress | done | blocked: <reason> -->
 ## Owner actions
@@ -41,3 +41,7 @@ Transfer on both projects, run the claim script and send her the link. Commands 
 2. Tell the executor "meeting done" so #03 runs; note any fallback used (new domain, reconnected git).
 ## Log
 <!-- one line per event: YYYY-MM-DD · #NN · result · next -->
+2026-12-10 · #01 · started · delegate standard
+2026-12-10 · #01 · decision · request sends `?slug=ng-tong-shengs-projects`; on 403/404 check token scope, then drop the slug · docs/environments.md records the scope as a team; not verified with auth
+2026-12-10 · #01 · done · check, typecheck, 3388 tests pass
+2026-12-10 · #02 · started · delegate standard

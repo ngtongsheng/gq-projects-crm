@@ -53,3 +53,6 @@ Transfer on both projects, run the claim script and send her the link. Commands 
 2026-12-10 · - · owner action A2 and Free limit checked in Chrome: no GitHub connection, no other active Free project · token (A3) is the owner's
 2026-12-10 · - · decision · merged main into loop/27-audit-debt and pushed the branch; 3397 tests pass · owner action C1 is now a fast-forward push
 2026-12-10 · - · decision · owner asked agents to do meeting steps in Chrome: Supabase invites and transfers, token deletion · sign-ins, card, token creation and push to main stay owner
+2026-12-10 · - · meeting: both Supabase projects transferred in Chrome; live app 200, health run 48463302994 green · Vercel next
+2026-12-10 · - · note · test org is named "GQ Projects Dev" (not "GQ Projects Test"); #03 docs use the real name
+2026-12-10 · - · note · invites arrived as Developer; owner had her change them to Administrator before the transfer

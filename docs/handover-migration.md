@@ -1,5 +1,7 @@
 # Handover: moving to Vicky's accounts
 
+Loop 28 transfers the Supabase and Vercel projects in place instead of the new-project steps below: see `docs/handover-meeting.md`.
+
 Every item bound to an account, with the steps to move it. Other sections are added as they are found.
 
 ## Supabase keep-alive (`health.yml`)

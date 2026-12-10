@@ -23,7 +23,7 @@ the one-off files are gone.
 | # | Task | Status | Depends | Tier |
 |---|---|---|---|---|
 | 01 | Vercel claim script | done | | standard |
-| 02 | `move-accounts` skill for her Claude | in-progress | 01 | standard |
+| 02 | `move-accounts` skill for her Claude | done | 01 | standard |
 | 03 | After the meeting: docs to the new owners, remove the one-off files | blocked: owner actions B and C | 01, 02 | standard |
 <!-- status: todo | in-progress | done | blocked: <reason> -->
 ## Owner actions
@@ -45,3 +45,8 @@ Transfer on both projects, run the claim script and send her the link. Commands 
 2026-12-10 · #01 · decision · request sends `?slug=ng-tong-shengs-projects`; on 403/404 check token scope, then drop the slug · docs/environments.md records the scope as a team; not verified with auth
 2026-12-10 · #01 · done · check, typecheck, 3388 tests pass
 2026-12-10 · #02 · started · delegate standard
+2026-12-10 · #02 · decision · live check uses curl, health run adds `gh run list`; both may show her a permission box, the skill says to click Allow · WebFetch caches 15 min; `gh run watch` needs a run id
+2026-12-10 · #02 · decision · handover doc warns the Supabase Free limit (2) also counts Tong Sheng's own Free projects · he stays Administrator in her Free org (D4)
+2026-12-10 · #02 · done · check passes; skill matches meeting flow · owner action A
+2026-12-10 · #03 · note · also update repo variable `AUTH_DEV_REDIRECT_URLS` and preview URLs in docs/environments.md (old Vercel scope)
+2026-12-10 · vault · ~/work/vault/sessions/gq-projects-crm/2026-12-10-loop-28-move-accounts.md

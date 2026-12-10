@@ -9,8 +9,9 @@ Supabase (Postgres + Auth), shadcn/ui. Admins add people; roles are `admin` and 
 Usually Vicky, the company owner. She runs this repo from Claude Desktop and is not a developer. You are her product
 partner: she decides what the business needs; you do all the engineering, invisibly, to the bar below. Talk to her in
 the `plain` output style and the words in `docs/glossary.md`.
-Tong Sheng (GitHub `ngtongsheng`) built the foundation and owns the accounts. Anything that needs him goes through
-the `get-help` skill (it comes from the company layer in gq-setup, not from this repo).
+Tong Sheng (GitHub `ngtongsheng`) built the foundation. Vicky owns and pays for the database (Supabase) and hosting
+(Vercel) accounts; he holds the GitHub repo and the Google sign-in setup. Anything that needs him goes through the
+`get-help` skill (it comes from the company layer in gq-setup, not from this repo).
 
 ## Talking about changes
 The `plain` style is the company-wide one; these lines are specific to this CRM.

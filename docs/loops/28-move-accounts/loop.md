@@ -50,3 +50,6 @@ Transfer on both projects, run the claim script and send her the link. Commands 
 2026-12-10 · #02 · done · check passes; skill matches meeting flow · owner action A
 2026-12-10 · #03 · note · also update repo variable `AUTH_DEV_REDIRECT_URLS` and preview URLs in docs/environments.md (old Vercel scope)
 2026-12-10 · vault · ~/work/vault/sessions/gq-projects-crm/2026-12-10-loop-28-move-accounts.md
+2026-12-10 · - · owner action A2 and Free limit checked in Chrome: no GitHub connection, no other active Free project · token (A3) is the owner's
+2026-12-10 · - · decision · merged main into loop/27-audit-debt and pushed the branch; 3397 tests pass · owner action C1 is now a fast-forward push
+2026-12-10 · - · decision · owner asked agents to do meeting steps in Chrome: Supabase invites and transfers, token deletion · sign-ins, card, token creation and push to main stay owner

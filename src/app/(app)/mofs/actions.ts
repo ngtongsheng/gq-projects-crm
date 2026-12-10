@@ -50,6 +50,7 @@ const postedLines = z.array(
   z.object({
     id: z.union([z.literal(""), z.uuid()]).optional(),
     product: z.string(),
+    productCode: z.string().default(""),
     stockType: z.string(),
     supplier: z.string(),
     qty: z.string(),
@@ -80,6 +81,7 @@ const existingMofRow = z.object({
   mof_lines: z.array(
     z.object({
       product: z.string(),
+      product_code: z.string().nullable(),
       qty: z.number(),
       unit: LineUnit,
       created_at: z.string(),
@@ -90,9 +92,14 @@ type ExistingMof = z.infer<typeof existingMofRow>;
 
 const savedCostRow = z.object({ cost: z.number() }).nullable();
 
-const diffLine = (line: { product: string; qty: number; unit: LineUnit }) =>
+const diffLine = (line: {
+  product: string;
+  code: string | null;
+  qty: number;
+  unit: LineUnit;
+}) =>
   ({
-    product: line.product,
+    product: [line.product, line.code].filter(Boolean).join(" "),
     qty: line.qty,
     unit: LineUnitLabel[line.unit],
   }) satisfies DiffLine;
@@ -108,7 +115,7 @@ const savedSnapshot = (mof: ExistingMof, cost: number | null): MofSnapshot => ({
   loaDate: mof.loa_date,
   lines: [...mof.mof_lines]
     .sort((a, b) => a.created_at.localeCompare(b.created_at))
-    .map(diffLine),
+    .map((line) => diffLine({ ...line, code: line.product_code })),
 });
 
 const postedSnapshot = (form: MofForm, cost: number | null): MofSnapshot => ({
@@ -120,7 +127,9 @@ const postedSnapshot = (form: MofForm, cost: number | null): MofSnapshot => ({
   secondSalespersonId: form.secondSalespersonId,
   commissionType: form.commissionType,
   loaDate: form.loaDate,
-  lines: form.lines.map(diffLine),
+  lines: form.lines.map((line) =>
+    diffLine({ ...line, code: line.productCode }),
+  ),
 });
 
 const mofColumns = (form: MofForm) => ({
@@ -161,6 +170,7 @@ const mofColumns = (form: MofForm) => ({
 
 const lineColumns = (line: MofLine) => ({
   product: line.product,
+  product_code: line.productCode,
   stock_type: line.stockType,
   supplier: line.supplier,
   qty: line.qty,
@@ -230,7 +240,7 @@ export async function saveMof(formData: FormData): Promise<MofResult> {
     const { data: existingData, error: loadError } = await supabase
       .from("mofs")
       .select(
-        "contract_sum, vo_amount, installer_name, scope, salesperson_id, second_salesperson_id, commission_type, loa_date, site_stage, mof_lines(product, qty, unit, created_at)",
+        "contract_sum, vo_amount, installer_name, scope, salesperson_id, second_salesperson_id, commission_type, loa_date, site_stage, mof_lines(product, product_code, qty, unit, created_at)",
       )
       .eq("id", mofId)
       .maybeSingle();

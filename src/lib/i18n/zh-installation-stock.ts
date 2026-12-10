@@ -28,8 +28,14 @@ export const zhInstallationStock: Dictionary = {
   Keep: "保留",
   "DO items": "DO 项目",
   "Items on this DO": "这张 DO 的项目",
-  "Needed to print the DO. Any unit: boxes, pcs, rolls, m²...":
-    "打印 DO 需要填写。单位不限: 箱、件、卷、m²...",
+  "Type how many go on this DO. Leave a product empty if it is not on this delivery.":
+    "填写这张 DO 送多少。这次不送的产品请留空。",
+  Ordered: "订购",
+  "Earlier DOs": "之前的 DO",
+  Left: "剩余",
+  "On this DO": "这张 DO",
+  "More than what is left on the MOF.": "超过 MOF 剩余数量。",
+  "Other items (not on the MOF)": "其他项目(不在 MOF 上)",
   "DO items saved.": "DO 项目已保存。",
   Product: "产品",
   "Item code": "产品编号",
@@ -40,9 +46,6 @@ export const zhInstallationStock: Dictionary = {
   "e.g. 1550 sqft": "例如 1550 sqft",
   "Batch / lot (optional)": "批号(可不填)",
   "Add line": "加一行",
-  "Copy products from the MOF": "从 MOF 复制产品",
-  "ordered:": "订购:",
-  "no products": "没有产品",
   "Delivered on earlier DOs:": "之前的 DO 已送:",
   "Save items": "保存项目",
   "Next DO no. saved.": "下一个 DO 编号已保存。",
@@ -179,7 +182,6 @@ export const zhInstallationStock: Dictionary = {
   Partial: "部分",
   "signed and returned": "已签回",
   "not yet returned": "未签回",
-  "Delivery log": "送货记录",
   "DOs ·": "张 DO ·",
   "delivered, not yet signed · next running no.":
     "张已送达未签回 · 下一个流水号",
@@ -527,4 +529,7 @@ export const zhInstallationStock: Dictionary = {
   "This DO has no DO no. yet. Issue it from the job first.":
     "这张 DO 还没有 DO 编号。请先在工作里发出。",
   "No items are on this DO yet.": "这张 DO 还没有项目。",
+  "Delivery summary": "送货总结",
+  "Ordered on the MOF": "MOF 订购",
+  "On DOs so far": "目前 DO 已列",
 };

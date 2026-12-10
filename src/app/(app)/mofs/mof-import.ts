@@ -100,7 +100,8 @@ const allFields = [
     aliases: ["Update", "Remarks", "Remark"],
   },
   { key: "cost", label: "Cost" },
-  { key: "product", label: "Product" },
+  { key: "product", label: "Product", aliases: ["Product type"] },
+  { key: "productCode", label: "Product code", aliases: ["Code", "SKU"] },
   { key: "stockType", label: "Stock type", aliases: ["Stock"] },
   { key: "supplier", label: "Supplier" },
   { key: "qty", label: "Qty", aliases: ["Quantity"] },
@@ -121,6 +122,7 @@ const LINE_KEYS = [
   "qty",
   "unit",
   "areaM2",
+  "productCode",
 ] as const satisfies readonly MofKey[];
 
 /** Cost is for managers only, so for everyone else a "Cost" column is simply not imported. */
@@ -166,6 +168,7 @@ function groupByMof(paste: MappedPaste<MofKey>): MappedPaste<MofKey> {
 // Lets a MOF whose lines were not pasted pass the form's "at least one line" rule; never saved.
 const UNCHANGED_LINE = {
   product: "-",
+  productCode: "",
   stockType: "stock",
   supplier: "",
   qty: "0",
@@ -249,6 +252,7 @@ function mofImportSchema(
       const pastedLines = linesPasted
         ? rowsOfLines(cells).map((line) => ({
             product: line.product,
+            productCode: line.productCode,
             stockType: choose(
               line.stockType,
               "stock",
@@ -330,6 +334,7 @@ function rowsOfLines(cells: Record<(typeof LINE_KEYS)[number], string>) {
       qty: columns[3][index],
       unit: columns[4][index],
       areaM2: columns[5][index],
+      productCode: columns[6][index],
     }))
     .filter((line) => Object.values(line).some((value) => value !== ""));
 }
@@ -388,6 +393,7 @@ export function mofImportPayload(plan: MofImportPlan): Payload[] {
     const { form, cost } = row;
     const lines = form.lines.map((line) => ({
       product: line.product,
+      product_code: line.productCode,
       stock_type: line.stockType,
       supplier: line.supplier,
       qty: line.qty,

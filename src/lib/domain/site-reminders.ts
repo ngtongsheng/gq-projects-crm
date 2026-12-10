@@ -79,6 +79,18 @@ const stored = z.object({
 export const parseStoredReminders = (value: unknown): SiteReminderSettings =>
   stored.catch(DEFAULT_SITE_REMINDERS).parse(value);
 
+/** The message for days already gone with no log, sent by hand from the missing list. */
+export function missedLogReminderText(
+  name: string,
+  language: ReminderLanguage,
+  days: readonly CalendarDate[],
+): string {
+  const list = days.map((day) => formatDate(day)).join(", ");
+  return language === "bm"
+    ? `Salam ${name}, rekod kerja tapak anda belum ada untuk: ${list}. Sila buka GQP Office → Rekod kerja. Jika cuti / MC, sila rekod juga. Terima kasih.`
+    : `Hi ${name}, your site work is not recorded for: ${list}. Please open GQP Office → Log work. If you were on leave or MC, record that too. Thank you.`;
+}
+
 /** The message a supervisor with no log gets at the reminder time (demo: remMsg). */
 export function dailyLogReminderText(
   name: string,

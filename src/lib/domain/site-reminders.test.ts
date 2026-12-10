@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_SITE_REMINDERS,
   dailyLogReminderText,
+  missedLogReminderText,
   parseStoredReminders,
 } from "./site-reminders";
 
@@ -40,6 +41,18 @@ describe("parseStoredReminders", () => {
     expect(result.dailyTime).toBe("17:00");
     expect(result.nextMorningTime).toBe("08:45");
     expect(result.missingListTo).toEqual([person]);
+  });
+});
+
+describe("missedLogReminderText", () => {
+  it("lists every missed day in the supervisor's language", () => {
+    const days = ["2026-11-10", "2026-11-11"];
+    expect(missedLogReminderText("Ali", "en", days)).toContain(
+      "not recorded for: 10 Nov 2026, 11 Nov 2026.",
+    );
+    expect(missedLogReminderText("Ali", "bm", days)).toContain(
+      "belum ada untuk: 10 Nov 2026, 11 Nov 2026.",
+    );
   });
 });
 

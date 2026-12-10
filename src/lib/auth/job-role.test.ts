@@ -12,6 +12,7 @@ import {
   canEnterPayments,
   canLeadTeam,
   canPayOutCommission,
+  canReportTo,
   canRequestStock,
   canScheduleJobs,
   canSeeHr,
@@ -158,6 +159,28 @@ describe("samples", () => {
     expect(canEditSamples({ jobRole: "sales", arrangesStock: true })).toBe(
       true,
     );
+  });
+});
+
+describe("reporting lines", () => {
+  const whoMayReportTo = (lead: JobRole) =>
+    JobRole.options.filter((person) => canReportTo(person, lead));
+
+  it("lets only the Sales and Marketing Directors report to the MD", () => {
+    expect(whoMayReportTo("md")).toEqual(["director", "bd"]);
+  });
+
+  it("lets non-sales staff report to Purchasing", () => {
+    for (const person of ["ssup", "support", "accounts", "site"] as const) {
+      expect(canReportTo(person, "support")).toBe(true);
+    }
+    for (const person of ["md", "director", "bd", "sales"] as const) {
+      expect(canReportTo(person, "support")).toBe(false);
+    }
+  });
+
+  it("offers nobody else as a lead", () => {
+    expect(whoMayReportTo("site")).toEqual([]);
   });
 });
 

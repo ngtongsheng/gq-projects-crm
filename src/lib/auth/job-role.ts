@@ -52,6 +52,15 @@ const has = (jobRole: JobRole, allowed: readonly JobRole[]) =>
 export const canLeadTeam = (jobRole: JobRole) =>
   has(jobRole, ["director", "bd"]);
 
+/**
+ * Who a person may report to (SQL: the check_reports_to trigger): anyone to a sales team lead, the
+ * Sales and Marketing Directors to the MD, and other non-sales staff to someone in Purchasing.
+ */
+export const canReportTo = (person: JobRole, lead: JobRole): boolean =>
+  canLeadTeam(lead) ||
+  (lead === "md" && canLeadTeam(person)) ||
+  (lead === "support" && !has(person, ["md", "director", "bd", "sales"]));
+
 /** Sees the whole team's work (SQL: public.is_manager()). */
 export const isManager = (jobRole: JobRole) =>
   has(jobRole, ["md", "director", "accounts"]);

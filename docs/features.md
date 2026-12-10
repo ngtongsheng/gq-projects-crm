@@ -128,11 +128,15 @@ Delivery & Installation.
   or deleted DO number goes on a void list and is never used again. MD, Purchasing and HR & Accounts set the next
   number once, in **Next DO running number**, and it must be higher than the last one used or cancelled. Only the MD
   can correct a number after it is issued.
+- **MOF products**: each line has a product type from a list, a product code (our SKU), stock type, supplier,
+  quantity and unit. The code copies into the DO items.
 - **DO items**: product, item code, description, batch, unit, quantity and what it covers, with what was already
   delivered on earlier DOs shown beside each product. **Copy products from the MOF** fills the list.
 - **Print DO**: an A4 Delivery Order with bill-to, deliver-to, client PO, salesperson, site contact, office contact,
   the items, Partial or Final, and the signature block. It warns, but does not stop you, when the MOF payment check or
   the DO pre-approval box is not ticked.
+- **Delivery summary**: on each MOF, what was ordered beside what its DOs list so far (postponed deliveries left
+  out), then each delivery with its DO no, date, items and what they cover, partial or final, and status.
 - **Delivery log**: on the MOF Register, one row per DO with the DO no, MOF, company, project, date, transporter, job
   scope, partial or full, passed to supplier, signed and returned, items, remarks and project delivered. It also lists
   the cancelled DO numbers. Delivery orders of a MOF the person cannot read are left out (the Marketing Director).
@@ -146,7 +150,8 @@ Used by: MD, Sales Director, BD Director, Sales, HR & Accounts, Site Supervisor,
 Quotes with revisions (Original, R1, R2) and options (A, B, C) built from line items; sell, cost and margin per option.
 Screens: **Register** (`/costing`: search, status filter, sort), **New quote**, **Quote record** (`/costing/[id]`:
 editor, history, client quote button), **Approvals** (below-minimum-margin quotes: approve or return with a note),
-**FOB Enquiry** (`/costing/enquiries`: ask for a supplier price, purchasing and support reply), **Client quote**
+**FOB Enquiry** (`/costing/enquiries`: ask for a supplier price, purchasing and support reply; **Ask supplier**
+opens WhatsApp with the request ready), **Client quote**
 (`/costing/[id]/preview`: one option or a comparison, print, copy as TSV). Projects show their costing lines on the
 card. A quote at or above the minimum margin (30%) is confirmed by its owner; below it needs a reason and the MD or a
 Director approves. People without the "See margin % and cost" access see "Low / High margin" and no costs. English
@@ -181,12 +186,22 @@ Used by: MD, Sales Director, BD Director, Sales, HR & Accounts.
 
 ## Projects
 Every deal by stage from lead to job, as a board or a list, with value, area, estimated commission and the
-next action date. Overdue next actions are flagged and a project's stage changes from its card. A Site
+next action date. Overdue next actions are flagged and a project's stage changes from its card. **Add project**
+picks the customer (a salesperson's own; any for the MD and Sales Director), then opens the project form. A Site
 Supervisor sees only the projects they are on, with a Person filter over the people on those projects.
 
 Used by: MD, Sales Director, BD Director, Sales, HR & Accounts.
 
 ![Projects board with columns by pipeline stage and project cards](screenshots/projects.jpg)
+
+## Unijoy target
+The manager and Purchasing dashboards show the year's Unijoy m² (product lines ticked **From Unijoy**, orders by LOA
+date, cancelled left out) against the yearly target, which the MD or an admin sets.
+
+## Reporting lines
+**Reports to** in People offers: a Sales or Marketing Director for anyone, the Managing Director for those two
+directors, and someone in Purchasing for non-sales staff. Leave of a person who reports to Purchasing goes to that
+lead first, then the MD.
 
 ## MOF Register
 The register of client purchase orders (MOFs): the order as it comes in, then supplier orders and deliveries.

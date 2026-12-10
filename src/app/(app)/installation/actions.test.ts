@@ -193,7 +193,7 @@ describe("saveJob", () => {
       mof_id: MOF,
       job_id: NEW_JOB,
       transporter: "Lalamove",
-      delivered_on: null,
+      delivered_on: "2026-11-11",
       do_date: "2026-11-11",
       is_final: true,
       passed_to_supplier: true,

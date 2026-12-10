@@ -90,6 +90,7 @@ function fakeSupabase(results: Result[]) {
 const line = (overrides: Record<string, string> = {}) => ({
   id: "",
   product: "Carpet Tile",
+  productCode: "",
   stockType: "indent",
   supplier: "Unijoy",
   qty: "1000",
@@ -146,6 +147,7 @@ const existing = (
     mof_lines: [
       {
         product: "Carpet Tile",
+        product_code: null,
         qty: 1000,
         unit: "sqft",
         created_at: "2026-11-02T01:00:00Z",
@@ -212,6 +214,7 @@ describe("saveMof: register a new MOF", () => {
       {
         id: null,
         product: "Carpet Tile",
+        product_code: null,
         stock_type: "indent",
         supplier: "Unijoy",
         qty: 1000,
@@ -436,6 +439,7 @@ describe("saveMof: product lines", () => {
         line({ id: LINE, qty: "250", unit: "m2" }),
         line({
           product: "Carpet Roll",
+          productCode: " C5-205-300 ",
           unit: "roll",
           qty: "3",
           areaM2: "120.5",
@@ -446,7 +450,12 @@ describe("saveMof: product lines", () => {
     expect(result.error).toBeNull();
     expect(savePayload(calls).lines).toEqual([
       expect.objectContaining({ id: LINE, qty: 250, area_m2: 250 }),
-      expect.objectContaining({ id: null, unit: "roll", area_m2: 120.5 }),
+      expect.objectContaining({
+        id: null,
+        product_code: "C5-205-300",
+        unit: "roll",
+        area_m2: 120.5,
+      }),
     ]);
   });
 

@@ -20,6 +20,7 @@ import {
   loadLeavePeople,
   loadLeaveRows,
   loadLeaveSetup,
+  loadMyLeadJobRole,
 } from "./leave-data";
 import { awayEvents, parseMonthParam } from "./leave-month";
 import { LeaveSection } from "./leave-section";
@@ -68,7 +69,11 @@ export default async function LeavePage({
     reportsTo: null,
   };
   const approvers = approverLine(
-    { jobRole: me.jobRole, teamLeadId: mine.reportsTo },
+    {
+      jobRole: me.jobRole,
+      teamLeadId: mine.reportsTo,
+      leadJobRole: await loadMyLeadJobRole(),
+    },
     nameOf,
     t,
   );

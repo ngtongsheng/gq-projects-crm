@@ -1,12 +1,16 @@
+import { MessageCircle } from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/app/data-table";
 import { EmptyState } from "@/components/app/empty-state";
 import { StatusBadge } from "@/components/app/status-badge";
+import { Button } from "@/components/ui/button";
+import { whatsAppLink } from "@/lib/domain/site-log";
 import { formatDate, formatDateTime } from "@/lib/format/date";
 import { formatRm } from "@/lib/format/money";
 import { formatQuantity } from "@/lib/format/quantity";
 import type { Translate } from "@/lib/i18n/translate";
 import { EnquiryDialog, type SalespersonChoice } from "./enquiry-dialog";
 import { sizesTotal } from "./enquiry-sizes";
+import { enquirySupplierMessage } from "./enquiry-supplier-message";
 import { EnquiryUnitLabel, type EnquiryView } from "./enquiry-view";
 
 type EnquiryTableProps = {
@@ -153,6 +157,27 @@ export function EnquiryTable({
           <StatusBadge tone="warn">{t("Waiting for FOB")}</StatusBadge>
         ),
     },
+    ...(canReply
+      ? [
+          {
+            key: "whatsapp",
+            header: "",
+            cell: (row: EnquiryView) =>
+              row.status === "pending" && (
+                <Button asChild size="sm" variant="outline">
+                  <a
+                    href={whatsAppLink(null, enquirySupplierMessage(row))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageCircle />
+                    {t("Ask supplier")}
+                  </a>
+                </Button>
+              ),
+          },
+        ]
+      : []),
     ...(canEdit
       ? [
           {

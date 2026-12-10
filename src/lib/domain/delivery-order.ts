@@ -7,6 +7,7 @@ export const DO_PRODUCTS = [
   "Carpet Roll",
   "Vinyl Tile",
   "Vinyl Plank",
+  "Vinyl Sheet",
   "SPC",
   "Rug",
   "Wallpaper",
@@ -97,14 +98,24 @@ export const deliveredEarlierText = (
 ): string =>
   earlier.map((row) => `${row.item} ${row.qty} ${row.unit}`).join(" · ");
 
-/** A new DO line for a product ordered on the MOF: the nearest product group and a likely unit. */
+/** The DO unit that matches a unit on the MOF; boxes when it is none of them. */
+export function doUnitForMofUnit(mofUnit: string): (typeof DO_UNITS)[number] {
+  const unit = mofUnit.trim().toLowerCase();
+  if (unit === "sqft") return "sqft";
+  if (unit === "m²" || unit === "m2") return "m²";
+  if (unit.includes("roll")) return "Roll";
+  if (unit === "pcs" || unit === "pc") return "Pc";
+  return "Box";
+}
+
+/** A new DO line for a product ordered on the MOF: the nearest product group and the matching unit. */
 export function lineFromMofProduct(mofProduct: string, mofUnit: string) {
   const lower = mofProduct.toLowerCase();
   return {
     product:
       DO_PRODUCTS.find((group) => lower.includes(group.toLowerCase())) ??
       (mofProduct.trim() || "Others"),
-    unit: /roll/i.test(mofUnit) ? "Roll" : "Box",
+    unit: doUnitForMofUnit(mofUnit),
   } as const;
 }
 

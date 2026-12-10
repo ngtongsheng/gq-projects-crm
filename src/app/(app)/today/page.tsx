@@ -30,6 +30,7 @@ import {
   loadLeavePeople,
   loadLeaveRows,
   loadLeaveSetup,
+  loadMyLeadJobRole,
 } from "../leave/leave-data";
 import { approverLine, balanceFor } from "../leave/leave-view";
 import { loadReportSettings } from "../reports/report-data";
@@ -131,7 +132,11 @@ export default async function LogWorkPage({
 
   const balance = balanceFor(myLeave, mine, year, leaveSetup);
   const approvers = approverLine(
-    { jobRole: me.jobRole, teamLeadId: mine.reportsTo },
+    {
+      jobRole: me.jobRole,
+      teamLeadId: mine.reportsTo,
+      leadJobRole: await loadMyLeadJobRole(),
+    },
     nameOf,
     t,
   );

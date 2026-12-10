@@ -30,7 +30,15 @@ export const StockTypeLabel: Record<StockType, string> = {
   custom: "Custom made",
 };
 
-export const LineUnit = z.enum(["m2", "sqft", "roll", "pcs"]);
+export const LineUnit = z.enum([
+  "m2",
+  "sqft",
+  "roll",
+  "pcs",
+  "ls",
+  "ft_run",
+  "m",
+]);
 export type LineUnit = z.infer<typeof LineUnit>;
 
 export const LineUnitLabel: Record<LineUnit, string> = {
@@ -38,6 +46,9 @@ export const LineUnitLabel: Record<LineUnit, string> = {
   sqft: "sqft",
   roll: "roll",
   pcs: "pcs",
+  ls: "ls",
+  ft_run: "ft.run",
+  m: "m",
 };
 
 /** The four checks ticked before an order proceeds, keyed by their column names. */
@@ -87,7 +98,8 @@ const TOTAL_MESSAGE = "The order total must be more than zero.";
 
 export const mofLineSchema = z
   .object({
-    product: z.string().trim().min(1, "Choose the product.").max(100),
+    product: z.string().trim().min(1, "Choose the product type.").max(100),
+    productCode: optionalText(40),
     stockType: StockType,
     supplier: optionalText(100),
     qty: number("Enter the quantity as a number."),

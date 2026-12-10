@@ -18,6 +18,7 @@ export const PageKey = z.enum([
   "proj",
   "cost",
   "mof",
+  "do",
   "site",
   "stock",
   "coll",
@@ -216,6 +217,14 @@ const PAGES: Record<PageKey, Page> = {
     group: "main",
     built: true,
   },
+  do: {
+    key: "do",
+    matrixLabel: "Delivery orders",
+    label: fixed("Delivery orders"),
+    href: fixed("/delivery-orders"),
+    group: "main",
+    built: true,
+  },
   site: {
     key: "site",
     matrixLabel: "Site Work",
@@ -294,6 +303,7 @@ const SALES_PAGES: readonly PageKey[] = [
   "proj",
   "cost",
   "mof",
+  "do",
   "site",
   "stock",
   "tuft",
@@ -324,6 +334,7 @@ const ROLE_PAGES: Record<RoleKey, readonly PageKey[]> = {
     "dash",
     "cost",
     "mof",
+    "do",
     "inst",
     "site",
     "stock",
@@ -339,8 +350,9 @@ const SITE_SELLING_PAGES: readonly PageKey[] = ["cust", "proj", "coll", "comm"];
 
 /** The demo's ACCESS0: defaults that differ from the role's page list. */
 const DEFAULT_OVERRIDES: AccessOverrides = {
-  sales: { mof: false },
-  arrange: { mof: false },
+  sales: { mof: false, do: false },
+  arrange: { mof: false, do: false },
+  bd: { do: false },
   director: { mof: false },
   site: { cost: false },
 };
@@ -421,17 +433,21 @@ export function navPagesFor(
   const ordered = [...base, ...added];
   const leaveAt = ordered.indexOf("leave");
   ordered.splice(leaveAt < 0 ? ordered.length : leaveAt, 0, "tools");
-  return ordered
-    .filter((key) => canOpenPage(viewer, key, overrides))
-    .map((key) => {
-      const page = PAGES[key];
-      return {
-        key,
-        label: page.label(viewer),
-        href: page.href(viewer),
-        group: page.group,
-      };
-    });
+  const shown = ordered.filter((key) => canOpenPage(viewer, key, overrides));
+  // Delivery orders sits directly below the MOF register for anyone who has both.
+  if (shown.includes("mof") && shown.includes("do")) {
+    shown.splice(shown.indexOf("do"), 1);
+    shown.splice(shown.indexOf("mof") + 1, 0, "do");
+  }
+  return shown.map((key) => {
+    const page = PAGES[key];
+    return {
+      key,
+      label: page.label(viewer),
+      href: page.href(viewer),
+      group: page.group,
+    };
+  });
 }
 
 /** The Guide sits below every page for everyone, outside the matrix, as in the demo. */

@@ -92,6 +92,7 @@ export function ReminderSettingsForm({
               id="dailyTime"
               name="dailyTime"
               type="time"
+              step={900}
               required
               defaultValue={settings.dailyTime}
               disabled={!canEdit}
@@ -105,6 +106,7 @@ export function ReminderSettingsForm({
               id="nextMorningTime"
               name="nextMorningTime"
               type="time"
+              step={900}
               required
               defaultValue={settings.nextMorningTime}
               disabled={!canEdit}

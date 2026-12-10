@@ -7,6 +7,7 @@ import {
   doItemsText,
   doLinesSchema,
   doPrintNotices,
+  doUnitForMofUnit,
   lineFromMofProduct,
   positionAmongMofDos,
   totalQty,
@@ -129,10 +130,10 @@ describe("deliveredEarlierText", () => {
 });
 
 describe("lineFromMofProduct", () => {
-  it("matches the product group and guesses the unit", () => {
-    expect(lineFromMofProduct("Premium carpet tile 50x50", "m2")).toEqual({
+  it("matches the product group and the unit", () => {
+    expect(lineFromMofProduct("Premium carpet tile 50x50", "sqft")).toEqual({
       product: "Carpet Tile",
-      unit: "Box",
+      unit: "sqft",
     });
     expect(lineFromMofProduct("Vinyl plank", "roll")).toEqual({
       product: "Vinyl Plank",
@@ -144,6 +145,17 @@ describe("lineFromMofProduct", () => {
     expect(lineFromMofProduct("Entrance mat", "pcs").product).toBe(
       "Entrance mat",
     );
+  });
+});
+
+describe("doUnitForMofUnit", () => {
+  it("maps each MOF unit to its DO unit", () => {
+    expect(doUnitForMofUnit("sqft")).toBe("sqft");
+    expect(doUnitForMofUnit("m²")).toBe("m²");
+    expect(doUnitForMofUnit("m2")).toBe("m²");
+    expect(doUnitForMofUnit("roll")).toBe("Roll");
+    expect(doUnitForMofUnit("pcs")).toBe("Pc");
+    expect(doUnitForMofUnit("carton")).toBe("Box");
   });
 });
 

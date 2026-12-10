@@ -30,13 +30,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { submitKeepingValues } from "@/lib/form/submit-keeping-values";
 import { type Colleague, InviteePicker } from "../calendar/invitee-picker";
 import { saveActivity } from "./actions";
-import { parseMytInput, toMytInput } from "./activity-time";
+import { nowToQuarterHour, parseMytInput, toMytInput } from "./activity-time";
 import {
   ActivityStatus,
   ActivityStatusLabel,
   ActivityType,
   ActivityTypeLabel,
 } from "./schemas";
+import { StartsAtField } from "./starts-at-field";
 
 export type EditableActivity = {
   id: string;
@@ -129,7 +130,7 @@ export function ActivityForm({
   const [startsAt] = useState(() =>
     activity
       ? toMytInput(activity.startsAt)
-      : (defaultStartsAt ?? toMytInput(new Date())),
+      : (defaultStartsAt ?? nowToQuarterHour()),
   );
   // A day picked in the future is a plan; today or earlier is something that already happened.
   const [newStatus] = useState<ActivityStatus>(() => {
@@ -205,49 +206,35 @@ export function ActivityForm({
             required
           />
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor="startsAt">Date and time</FieldLabel>
-            <Input
-              id="startsAt"
-              name="startsAt"
-              type="datetime-local"
-              defaultValue={startsAt}
-              required
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="status">Status</FieldLabel>
-            {statusLocked ? (
-              <>
-                <input type="hidden" name="status" value={activity.status} />
-                <Input
-                  id="status"
-                  value={ActivityStatusLabel[activity.status]}
-                  disabled
-                />
-              </>
-            ) : (
-              <Select
-                name="status"
-                defaultValue={activity?.status ?? newStatus}
-              >
-                <SelectTrigger id="status">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {ActivityStatus.options
-                    .filter((status) => activity || status !== "cancelled")
-                    .map((status) => (
-                      <SelectItem key={status} value={status}>
-                        {ActivityStatusLabel[status]}
-                      </SelectItem>
-                    ))}
-                </SelectContent>
-              </Select>
-            )}
-          </Field>
-        </div>
+        <StartsAtField defaultValue={startsAt} />
+        <Field>
+          <FieldLabel htmlFor="status">Status</FieldLabel>
+          {statusLocked ? (
+            <>
+              <input type="hidden" name="status" value={activity.status} />
+              <Input
+                id="status"
+                value={ActivityStatusLabel[activity.status]}
+                disabled
+              />
+            </>
+          ) : (
+            <Select name="status" defaultValue={activity?.status ?? newStatus}>
+              <SelectTrigger id="status">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {ActivityStatus.options
+                  .filter((status) => activity || status !== "cancelled")
+                  .map((status) => (
+                    <SelectItem key={status} value={status}>
+                      {ActivityStatusLabel[status]}
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
+          )}
+        </Field>
         {colleagues && type !== "call" && (
           <InviteePicker colleagues={colleagues} />
         )}

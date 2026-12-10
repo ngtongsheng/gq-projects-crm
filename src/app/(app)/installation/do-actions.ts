@@ -21,6 +21,7 @@ const jobIdSchema = z.uuid({ error: NOT_FOUND });
 function revalidateDoLists() {
   revalidatePath("/mofs");
   revalidatePath("/installation");
+  revalidatePath("/delivery-orders");
 }
 
 function revalidateDo(mofId: string) {

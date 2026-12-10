@@ -74,7 +74,6 @@ const deliveryForm = z.object({
     .transform((value) => (value === "" ? null : value)),
   issueNo: tick,
   transporter: optionalText(100, "Keep the transporter under 100 characters."),
-  deliveredOn: optionalDate("Choose the delivered date."),
   doDate: optionalDate("Choose the DO date."),
   isFinal: tick,
   passedToSupplier: tick,
@@ -166,7 +165,6 @@ export async function saveJob(formData: FormData): Promise<JobResult> {
       runningNo: textField(formData, "runningNo"),
       issueNo: formData.get("issueNo") ?? undefined,
       transporter: textField(formData, "transporter"),
-      deliveredOn: textField(formData, "deliveredOn"),
       doDate: textField(formData, "doDate"),
       isFinal: formData.get("isFinal") ?? undefined,
       passedToSupplier: formData.get("passedToSupplier") ?? undefined,
@@ -196,7 +194,8 @@ export async function saveJob(formData: FormData): Promise<JobResult> {
   const doColumns = delivery && {
     ...(correctedNo && { running_no: correctedNo }),
     transporter: delivery.transporter,
-    delivered_on: delivery.deliveredOn,
+    // One date on the form: the DO date is also the day it was delivered.
+    delivered_on: delivery.doDate,
     do_date: delivery.doDate,
     is_final: delivery.isFinal,
     passed_to_supplier: delivery.passedToSupplier,
@@ -300,6 +299,7 @@ function failure(
 function revalidateJob(mofId: string) {
   revalidatePath(`/mofs/${mofId}`);
   revalidatePath("/installation");
+  revalidatePath("/delivery-orders");
 }
 
 /**

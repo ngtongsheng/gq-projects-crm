@@ -51,6 +51,26 @@ describe("leaveApprovers", () => {
     ]);
   });
 
+  it("sends non-sales staff who report to Purchasing to that lead, then the MD", () => {
+    expect(
+      leaveApprovers({
+        jobRole: "ssup",
+        teamLeadId: "waimun",
+        leadJobRole: "support",
+      }),
+    ).toEqual([{ approverId: "waimun" }, { approverRole: "md" }]);
+  });
+
+  it("leaves a director's chain alone, whoever they report to", () => {
+    expect(
+      leaveApprovers({
+        jobRole: "bd",
+        teamLeadId: "vicky",
+        leadJobRole: "md",
+      }),
+    ).toEqual([{ approverRole: "director" }, { approverRole: "md" }]);
+  });
+
   it("sends a salesperson without a team lead to the MD", () => {
     expect(leaveApprovers({ jobRole: "sales", teamLeadId: null })).toEqual([
       { approverRole: "md" },

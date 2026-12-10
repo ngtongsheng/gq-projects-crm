@@ -34,6 +34,7 @@ import {
 } from "./dashboard-parts";
 import { overdueFollowUpTotal } from "./follow-up-total";
 import { loadPurchasingFacts } from "./purchasing-data";
+import { UnijoyTile } from "./unijoy-tile";
 
 const MOF_ATTENTION_KEYS: readonly AttentionKey[] = [
   "overdueSupplierPos",
@@ -88,6 +89,7 @@ export async function SupportDashboard({ me }: { me: Profile }) {
     <div className="flex flex-col gap-4">
       {showsAttention ? <AttentionPanel items={attention} /> : null}
       <TileGrid>
+        <UnijoyTile me={me} today={today} />
         <StatTile
           label="New MOFs this month"
           value={totals.month.count}

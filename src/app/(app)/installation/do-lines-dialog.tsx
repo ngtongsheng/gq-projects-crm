@@ -27,12 +27,32 @@ import {
   DO_UNITS,
   type DoLine,
   deliveredEarlierText,
-  lineFromMofProduct,
 } from "@/lib/domain/delivery-order";
+import {
+  doLineForMofProduct,
+  earlierNotShown,
+  isOverLeft,
+  matchLinesToMof,
+  mofItemName,
+  mofRowUnit,
+  type OrderedProduct,
+  quantityLeft,
+} from "@/lib/domain/do-quantities";
 import { useT } from "@/lib/i18n/language-context";
 import { saveDoLines } from "./do-actions";
 
-type Row = {
+export type { OrderedProduct };
+
+/** A product from the MOF: one quantity to type for this DO. */
+type MofRow = {
+  key: number;
+  item: OrderedProduct;
+  saved: DoLine | null;
+  qty: string;
+};
+
+/** An item that is not on the MOF, with all of a DO line's fields. */
+type ExtraRow = {
   key: number;
   product: string;
   code: string;
@@ -43,19 +63,18 @@ type Row = {
   batch: string;
 };
 
-export type OrderedProduct = { product: string; qty: number; unit: string };
-
 type DoLinesDialogProps = {
   mofId: string;
-  mofNo: string;
   jobId: string;
   lines: DoLine[];
-  /** What the MOF ordered, for the reminder and "Copy products from the MOF". */
+  /** What the MOF ordered: each product is a row of the form. */
   ordered: OrderedProduct[];
   earlier: DeliveredEarlier[];
 };
 
-/** The items on a delivery's DO: product, code, description, quantity, unit, what it covers, batch. */
+const formatQty = (qty: number) => qty.toLocaleString("en-MY");
+
+/** The items on a delivery's DO: how much of each MOF product goes on it, and any extra item. */
 export function DoLinesDialog(props: DoLinesDialogProps) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -74,7 +93,9 @@ export function DoLinesDialog(props: DoLinesDialogProps) {
         <DialogHeader>
           <DialogTitle>{t("Items on this DO")}</DialogTitle>
           <DialogDescription>
-            {t("Needed to print the DO. Any unit: boxes, pcs, rolls, m²...")}
+            {t(
+              "Type how many go on this DO. Leave a product empty if it is not on this delivery.",
+            )}
           </DialogDescription>
         </DialogHeader>
         <LinesForm {...props} onSaved={() => setOpen(false)} />
@@ -85,7 +106,6 @@ export function DoLinesDialog(props: DoLinesDialogProps) {
 
 function LinesForm({
   mofId,
-  mofNo,
   jobId,
   lines,
   ordered,
@@ -94,7 +114,7 @@ function LinesForm({
 }: DoLinesDialogProps & { onSaved: () => void }) {
   const t = useT();
   const nextKey = useRef(0);
-  const blank = (): Row => ({
+  const blankExtra = (): ExtraRow => ({
     key: nextKey.current++,
     product: DO_PRODUCTS[0],
     code: "",
@@ -104,48 +124,58 @@ function LinesForm({
     covers: "",
     batch: "",
   });
-  const [rows, setRows] = useState<Row[]>(() =>
-    lines.length > 0
-      ? lines.map((line) => ({
-          key: nextKey.current++,
-          product: line.product,
-          code: line.code ?? "",
-          description: line.description ?? "",
-          qty: String(line.qty),
-          unit: line.unit,
-          covers: line.covers ?? "",
-          batch: line.batch ?? "",
-        }))
-      : [blank()],
+  const [mofRows, setMofRows] = useState<MofRow[]>(() =>
+    matchLinesToMof(ordered, lines).matched.map((saved, index) => ({
+      key: nextKey.current++,
+      item: ordered[index] as OrderedProduct,
+      saved,
+      qty: saved ? String(saved.qty) : "",
+    })),
   );
+  const [extraRows, setExtraRows] = useState<ExtraRow[]>(() => {
+    const extras = matchLinesToMof(ordered, lines).extras.map((line) => ({
+      key: nextKey.current++,
+      product: line.product,
+      code: line.code ?? "",
+      description: line.description ?? "",
+      qty: String(line.qty),
+      unit: line.unit,
+      covers: line.covers ?? "",
+      batch: line.batch ?? "",
+    }));
+    return extras.length === 0 && ordered.length === 0
+      ? [blankExtra()]
+      : extras;
+  });
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const change = (key: number, fields: Partial<Row>) =>
-    setRows((current) =>
+  const changeMof = (key: number, qty: string) =>
+    setMofRows((current) =>
+      current.map((row) => (row.key === key ? { ...row, qty } : row)),
+    );
+  const changeExtra = (key: number, fields: Partial<ExtraRow>) =>
+    setExtraRows((current) =>
       current.map((row) => (row.key === key ? { ...row, ...fields } : row)),
     );
 
-  function copyFromMof() {
-    setRows((current) => [
-      ...current,
-      ...ordered.map((item) => ({
-        ...blank(),
-        ...lineFromMofProduct(item.product, item.unit),
-      })),
-    ]);
-  }
+  const shown = mofRows.map((row) => ({
+    item: mofItemName(row.item),
+    unit: mofRowUnit(row.item, row.saved),
+  }));
+  const notShown = earlierNotShown(shown, earlier);
 
   function save() {
+    const fromMof = mofRows.flatMap((row) => {
+      const qty = Number(row.qty);
+      return qty > 0 ? [doLineForMofProduct(row.item, qty, row.saved)] : [];
+    });
+    const extras = extraRows.map(({ key: _key, qty, ...row }) => ({
+      ...row,
+      qty: qty.trim() === "" ? 0 : Number(qty),
+    }));
     startTransition(async () => {
-      const result = await saveDoLines(
-        mofId,
-        jobId,
-        rows.map(({ key: _key, qty, ...row }) => ({
-          ...row,
-          qty: qty.trim() === "" ? 0 : Number(qty),
-        })),
-      );
+      const result = await saveDoLines(mofId, jobId, [...fromMof, ...extras]);
       setError(result.error);
       if (!result.error) {
         toast.success(t("DO items saved."));
@@ -156,7 +186,64 @@ function LinesForm({
 
   return (
     <div className="flex flex-col gap-3">
-      {rows.map((row) => (
+      {mofRows.map((row) => {
+        const unit = mofRowUnit(row.item, row.saved);
+        const { earlier: delivered, left } = quantityLeft(
+          row.item,
+          unit,
+          earlier,
+        );
+        return (
+          <div
+            key={row.key}
+            className="grid gap-2 rounded-lg border p-3 sm:grid-cols-[1fr_auto_11rem] sm:items-center sm:gap-4"
+          >
+            <div className="min-w-0">
+              <p className="font-medium">
+                {row.item.code ? `${row.item.code} · ` : ""}
+                {row.item.product}
+              </p>
+              <p className="font-mono text-xs tabular-nums text-muted-foreground">
+                {t("Ordered")} {formatQty(row.item.qty)} {row.item.unit}
+              </p>
+            </div>
+            <div className="font-mono text-xs tabular-nums text-muted-foreground sm:text-right">
+              <p>
+                {t("Earlier DOs")} {formatQty(delivered)} {unit}
+              </p>
+              <p>
+                {t("Left")} {formatQty(left)} {unit}
+              </p>
+            </div>
+            <div>
+              <FieldLabel className="text-xs">{t("On this DO")}</FieldLabel>
+              <div className="flex items-center gap-2">
+                <Input
+                  type="number"
+                  min="0"
+                  step="any"
+                  className="font-mono"
+                  aria-label={`${t("On this DO")}: ${mofItemName(row.item)}`}
+                  value={row.qty}
+                  onChange={(event) => changeMof(row.key, event.target.value)}
+                />
+                <span className="text-sm text-muted-foreground">{unit}</span>
+              </div>
+              {isOverLeft(Number(row.qty), left) && (
+                <p className="mt-1 text-xs text-warn">
+                  {t("More than what is left on the MOF.")}
+                </p>
+              )}
+            </div>
+          </div>
+        );
+      })}
+      {extraRows.length > 0 && (
+        <p className="text-sm font-medium">
+          {t("Other items (not on the MOF)")}
+        </p>
+      )}
+      {extraRows.map((row) => (
         <div
           key={row.key}
           className="grid grid-cols-2 gap-2 rounded-lg border p-2 sm:grid-cols-12"
@@ -165,7 +252,7 @@ function LinesForm({
             <FieldLabel className="text-xs">{t("Product")}</FieldLabel>
             <Select
               value={row.product}
-              onValueChange={(product) => change(row.key, { product })}
+              onValueChange={(product) => changeExtra(row.key, { product })}
             >
               <SelectTrigger aria-label={t("Product")}>
                 <SelectValue />
@@ -188,7 +275,7 @@ function LinesForm({
             <Input
               value={row.code}
               onChange={(event) =>
-                change(row.key, { code: event.target.value })
+                changeExtra(row.key, { code: event.target.value })
               }
               placeholder={t("e.g. CSC-01")}
               maxLength={40}
@@ -199,7 +286,7 @@ function LinesForm({
             <Input
               value={row.description}
               onChange={(event) =>
-                change(row.key, { description: event.target.value })
+                changeExtra(row.key, { description: event.target.value })
               }
               placeholder={t("e.g. Grey 50x50")}
               maxLength={200}
@@ -213,14 +300,16 @@ function LinesForm({
               step="any"
               className="font-mono"
               value={row.qty}
-              onChange={(event) => change(row.key, { qty: event.target.value })}
+              onChange={(event) =>
+                changeExtra(row.key, { qty: event.target.value })
+              }
             />
           </div>
           <div className="sm:col-span-2">
             <FieldLabel className="text-xs">{t("Unit")}</FieldLabel>
             <Select
               value={row.unit}
-              onValueChange={(unit) => change(row.key, { unit })}
+              onValueChange={(unit) => changeExtra(row.key, { unit })}
             >
               <SelectTrigger aria-label={t("Unit")}>
                 <SelectValue />
@@ -241,7 +330,7 @@ function LinesForm({
               variant="ghost"
               aria-label={t("Remove line")}
               onClick={() =>
-                setRows((current) =>
+                setExtraRows((current) =>
                   current.filter((other) => other.key !== row.key),
                 )
               }
@@ -256,7 +345,7 @@ function LinesForm({
             <Input
               value={row.covers}
               onChange={(event) =>
-                change(row.key, { covers: event.target.value })
+                changeExtra(row.key, { covers: event.target.value })
               }
               placeholder={t("e.g. 1550 sqft")}
               maxLength={60}
@@ -269,43 +358,29 @@ function LinesForm({
             <Input
               value={row.batch}
               onChange={(event) =>
-                change(row.key, { batch: event.target.value })
+                changeExtra(row.key, { batch: event.target.value })
               }
               maxLength={60}
             />
           </div>
         </div>
       ))}
-      <div className="flex flex-wrap gap-2">
+      <div>
         <Button
           type="button"
           size="sm"
           variant="outline"
-          onClick={() => setRows((current) => [...current, blank()])}
+          onClick={() => setExtraRows((current) => [...current, blankExtra()])}
         >
           <Plus data-icon="inline-start" />
           {t("Add line")}
         </Button>
-        {ordered.length > 0 && (
-          <Button type="button" size="sm" variant="ghost" onClick={copyFromMof}>
-            {t("Copy products from the MOF")}
-          </Button>
-        )}
       </div>
-      <p className="text-sm text-muted-foreground">
-        {mofNo} {t("ordered:")}{" "}
-        {ordered.length > 0
-          ? ordered
-              .map((item) => `${item.product} ${item.qty} ${item.unit}`)
-              .join(" · ")
-          : t("no products")}
-        {earlier.length > 0 && (
-          <>
-            <br />
-            {t("Delivered on earlier DOs:")} {deliveredEarlierText(earlier)}
-          </>
-        )}
-      </p>
+      {notShown.length > 0 && (
+        <p className="text-sm text-muted-foreground">
+          {t("Delivered on earlier DOs:")} {deliveredEarlierText(notShown)}
+        </p>
+      )}
       {error && <FieldError>{error}</FieldError>}
       <Button type="button" onClick={save} disabled={pending}>
         {pending ? t("Saving...") : t("Save items")}

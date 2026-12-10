@@ -2,7 +2,6 @@
 
 import { UserPlus } from "lucide-react";
 import { useState, useTransition } from "react";
-import { type Option, OptionalSelect } from "@/app/(app)/mofs/mof-form-fields";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -31,6 +30,7 @@ import { submitKeepingValues } from "@/lib/form/submit-keeping-values";
 import { Language, LanguageLabel } from "@/lib/i18n/dictionary";
 import { type AddPersonState, addPerson } from "./actions";
 import { InviteShare } from "./invite-share";
+import { type ReportingLead, ReportsToField } from "./reports-to-field";
 
 const initialState: AddPersonState = { error: null, invite: null };
 
@@ -40,8 +40,8 @@ export function AddPersonDialog({
   leads,
 }: {
   unavailableMessage: string | null;
-  /** Active Sales Directors and Marketing Directors. */
-  leads: Option[];
+  /** Everyone still working here who someone could report to. */
+  leads: ReportingLead[];
 }) {
   return (
     <Dialog>
@@ -70,7 +70,8 @@ export function AddPersonDialog({
   );
 }
 
-function AddPersonForm({ leads }: { leads: Option[] }) {
+function AddPersonForm({ leads }: { leads: ReportingLead[] }) {
+  const [jobRole, setJobRole] = useState<JobRole>("sales");
   const [state, setState] = useState(initialState);
   const [pending, startTransition] = useTransition();
 
@@ -129,7 +130,11 @@ function AddPersonForm({ leads }: { leads: Option[] }) {
         <div className="grid gap-4 sm:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="jobRole">Job role</FieldLabel>
-            <Select name="jobRole" defaultValue="sales">
+            <Select
+              name="jobRole"
+              value={jobRole}
+              onValueChange={(value) => setJobRole(JobRole.parse(value))}
+            >
               <SelectTrigger id="jobRole">
                 <SelectValue />
               </SelectTrigger>
@@ -155,16 +160,7 @@ function AddPersonForm({ leads }: { leads: Option[] }) {
             </Select>
           </Field>
         </div>
-        <Field>
-          <FieldLabel htmlFor="reportsTo">Reports to</FieldLabel>
-          <OptionalSelect
-            id="reportsTo"
-            name="reportsTo"
-            defaultValue=""
-            options={leads}
-            noneLabel="No one"
-          />
-        </Field>
+        <ReportsToField jobRole={jobRole} leads={leads} defaultValue="" />
         <div className="grid gap-4 sm:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="joinedOn">Joined on (optional)</FieldLabel>

@@ -23,16 +23,20 @@ const lineRows = z.array(
 );
 
 /** The items on each of the MOF's DOs, keyed by the delivery job, in printed order. */
-export async function loadMofDoLines(
+export const loadMofDoLines = (supabase: Supabase, mofId: string) =>
+  loadDoLines(supabase, [mofId]);
+
+/** The items on each DO of the given MOFs, keyed by the delivery job (job ids are unique). */
+export async function loadDoLines(
   supabase: Supabase,
-  mofId: string,
+  mofIds: string[],
 ): Promise<Map<string, DoLine[]>> {
   const { data, error } = await supabase
     .from("delivery_order_lines")
     .select(
       "position, product, code, description, batch, unit, qty, covers, delivery_orders!inner(job_id, mof_id)",
     )
-    .eq("delivery_orders.mof_id", mofId)
+    .in("delivery_orders.mof_id", mofIds)
     .order("position");
   if (error) throw new Error(`Could not load DO items: ${error.message}`);
 
